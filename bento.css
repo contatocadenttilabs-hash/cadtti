@@ -1,0 +1,95 @@
+/* Cadentti — navy/silver glass design. Overrides institutional.css only on the home page. */
+.cad-bento{--ink:#f5f7fa;--blue:#aebedb;--muted:#b6c1d5;--line:rgba(245,247,250,.13);--soft:#0b1b3d;--glass:rgba(255,255,255,.035);--curve:cubic-bezier(.4,0,.2,1);background:#030817;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;padding:18px}
+.cad-bento .site-shell{max-width:1600px;margin:auto;border:1px solid var(--line);border-radius:40px;background:#08142e;box-shadow:0 30px 100px #0008;position:relative}
+.cad-bento .container{width:min(1240px,calc(100% - 88px))}
+.cad-bento .reference-header{top:0;border-radius:40px 40px 0 0;background:#050d22e8;backdrop-filter:blur(16px)}
+.cad-bento .header-inner{min-height:90px;gap:20px}
+.cad-bento #main-nav{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:0 24px;gap:24px;backdrop-filter:blur(16px)}
+.cad-bento .header-status,.cad-bento .bento-index,.cad-bento .stage-top,.cad-bento .eyebrow,.cad-bento .stage-floating small{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.cad-bento .header-status,.cad-bento .hero-kicker{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.cad-bento .header-status{color:#c6cbd6}
+.cad-bento .signal-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:100%;background:#c6cbd6;box-shadow:0 0 12px #9ca3af}
+.cad-bento .reference-header .header-cta{white-space:nowrap}
+.cad-bento .hero.hero-reference{background:#050d22;min-height:auto;overflow:hidden;isolation:isolate}
+.cad-bento .hero.hero-reference::before{inset:0;transform:none;animation:none;background:radial-gradient(ellipse at 78% 40%,#1e3a8a60,transparent 55%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:100% 100%,60px 60px,60px 60px;opacity:1}
+.cad-bento .hero.hero-reference::after,.cad-bento .bento-accent::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.35' d='M0 0h160v160H0z'/%3E%3C/svg%3E");z-index:0}
+.cad-bento .hero-reference>.container{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;padding-block:85px 96px;min-height:660px;z-index:1}
+.cad-bento .hero-copy{max-width:none;min-width:0}
+.cad-bento .hero.hero-reference h1{font-size:clamp(52px,6.7vw,106px);line-height:.98;letter-spacing:-.065em;font-weight:600;max-width:none;margin-bottom:30px}
+.cad-bento .hero-line-silver{background:linear-gradient(110deg,#9ca3af,#f5f7fa 85%);background-clip:text;-webkit-background-clip:text;color:transparent;font-style:italic;padding-right:.07em}
+.cad-bento .hero-kicker{color:#c6cbd6;margin-bottom:28px}
+.cad-bento .hero-reference .lead{font-size:18px;max-width:100%;color:#d2d6e0}
+.cad-bento .hero-reference .button,.cad-bento .button{background:#c6cbd6;color:#0b1b3d;border-color:#c6cbd6;border-radius:999px;font-weight:700;box-shadow:0 0 26px #9ca3af22;transition:transform .3s var(--curve),background .3s}
+.cad-bento .button:hover,.cad-bento .hero-reference .button:hover{background:#f5f7fa;color:#0b1b3d;border-color:#f5f7fa}
+.cad-bento .hero-stage{min-width:0;position:relative;border:1px solid var(--line);border-radius:36px;padding:20px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 20px 80px #0005}
+.cad-bento .stage-top{display:flex;justify-content:space-between;color:#c6cbd6;padding:0 5px 15px}
+.cad-bento .stage-art{border-radius:25px;overflow:hidden;aspect-ratio:1.15;background:#050d22}
+.cad-bento .stage-art img{width:100%;height:100%;object-fit:cover;object-position:88% center;display:block}
+.cad-bento .stage-floating{position:absolute;top:19%;left:-16px;display:flex;gap:10px;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:24px;background:#0b1b3dbb;backdrop-filter:blur(16px);box-shadow:0 14px 40px #0005}
+.cad-bento .stage-floating small,.cad-bento .stage-floating strong{display:block}.cad-bento .stage-floating small{font-size:9px;color:#c6cbd6}.cad-bento .stage-floating strong{font-size:13px}
+.cad-bento .stage-console{position:relative;margin-top:-44px;padding:20px;border-radius:26px;border:1px solid var(--line);background:#0b1b3dd9;backdrop-filter:blur(16px)}
+.cad-bento .stage-console .eyebrow{margin:0 0 12px;color:#c6cbd6}
+.cad-bento .stage-options{display:flex;gap:6px;flex-wrap:wrap}
+.cad-bento .stage-options button{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--glass);color:#f5f7fa;font-size:12px}
+.cad-bento .stage-options button[aria-pressed=true]{background:#c6cbd6;color:#0b1b3d}
+.cad-bento #stage-description{font-size:14px;color:#d2d6e0;margin:12px 0;min-height:46px}
+.cad-bento #stage-link{font-size:13px;color:#f5f7fa;text-decoration:underline;text-underline-offset:4px}
+.cad-bento .section{padding-block:90px}
+.cad-bento .section-soft{background:#0b1b3d;border-color:var(--line)}
+.cad-bento .eyebrow,.cad-bento .service-label{color:#aebedb}
+.cad-bento h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.045em;line-height:1.08;font-weight:600}
+.cad-bento .section-heading{max-width:790px}
+.cad-bento .bento-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cad-bento .bento-grid>article{position:relative;min-width:0;overflow:hidden;border-radius:36px;padding:28px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(16px);transition:border-color .3s var(--curve),transform .3s var(--curve),box-shadow .3s var(--curve)}
+.cad-bento .bento-grid>article:hover,.cad-bento .bento-grid>article:focus-within{border-color:#c6cbd688;box-shadow:0 15px 38px #0003}
+.cad-bento .bento-sites{grid-column:span 2;grid-row:span 2}
+.cad-bento .bento-systems{grid-column:span 2}
+.cad-bento .bento-automation,.cad-bento .bento-accent{grid-column:span 1}
+.cad-bento .bento-index{color:#aebedb;display:block;margin:0 0 20px}
+.cad-bento .service-card h3{font-size:clamp(23px,2.6vw,36px);min-height:0}
+.cad-bento .bento-automation h3,.cad-bento .bento-accent h3{font-size:23px}
+.cad-bento .service-card p,.cad-bento .service-card li{color:#d2d6e0}
+.cad-bento .text-link,.cad-bento .catalog summary,.cad-bento .need-action{color:#c6cbd6}
+.cad-bento .text-link:hover{color:#fff}
+.cad-bento .mini-browser{width:100%;height:230px;border-radius:24px;border:1px solid #aebedb44;background:#050d22;overflow:hidden;margin:0 0 28px;padding:14px}
+.cad-bento .mini-chrome{display:flex;gap:5px;padding:5px 0 12px;border-bottom:1px solid var(--line)}
+.cad-bento .mini-chrome i{width:6px;height:6px;background:#9ca3af;border-radius:50%}
+.cad-bento .mini-layout{height:calc(100% - 24px);display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:2fr 1fr;gap:8px;padding-top:12px}
+.cad-bento .mini-layout span{border-radius:10px;background:linear-gradient(145deg,#1e3a8a,#9ca3af35);border:1px solid var(--line)}
+.cad-bento .mini-layout span:first-child{background:linear-gradient(135deg,#c6cbd6,#526078)}
+.cad-bento .mini-chart{height:100px;width:100%;display:flex;gap:8px;align-items:flex-end;margin:0 0 20px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 24px,#ffffff0b 24px 25px)}
+.cad-bento .mini-chart div{height:var(--bar);flex:1;background:linear-gradient(0deg,#1e3a8a,#c6cbd6);border-radius:7px 7px 0 0;transform-origin:bottom}
+.cad-bento .mini-flow{display:flex;align-items:center;gap:4px;margin:0 0 20px}
+.cad-bento .mini-flow span{display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#1e3a8a;color:#fff;width:30px;height:30px;font-size:10px}
+.cad-bento .mini-flow i{height:1px;background:#9ca3af;flex:1}
+.cad-bento .bento-grid .bento-accent{background:#c6cbd6;color:#0b1b3d;display:flex;flex-direction:column;align-items:start;justify-content:space-between;isolation:isolate}
+.cad-bento .bento-accent>*{z-index:1}.cad-bento .bento-accent .bento-index{color:#334b82}.cad-bento .bento-accent a{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.cad-bento .catalog{border-color:var(--line)}.cad-bento .catalog-grid>div:hover{background:#ffffff07;box-shadow:none}
+.cad-bento .needs-list,.cad-bento .needs-list>a{border-color:var(--line)}
+.cad-bento .needs-list>a:hover{background:#ffffff08}
+.cad-bento #processo{border-radius:64px 64px 0 0;background:#e5e9f0;color:#0b1b3d;--muted:#526078;--line:#b9c4d6}
+.cad-bento #processo .eyebrow{color:#1e3a8a}
+.cad-bento .process-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:65px;align-items:center}
+.cad-bento .process-grid{display:grid;grid-template-columns:1fr;gap:0}
+.cad-bento .process-grid li{display:grid;grid-template-columns:50px 1fr;column-gap:15px;align-items:center;padding:20px 0;border-top:1px solid #b9c4d6}
+.cad-bento .process-number{grid-row:span 2;border:1px solid #aab6ca;border-radius:50%;display:grid;place-items:center;width:44px;height:44px;color:#1e3a8a;padding:0;margin:0}
+.cad-bento .process-grid h3{min-height:0;margin:0 0 6px;font-size:21px}
+.cad-bento .process-grid p{grid-column:2}
+.cad-bento .process-art{position:relative;min-height:360px;display:grid;place-items:center;background:radial-gradient(circle,#fff,#c6cbd6);border-radius:50%;aspect-ratio:1}
+.cad-bento .process-art>img{width:50%;height:auto}
+.cad-bento .process-glass{position:absolute;bottom:0;right:0;left:12%;background:#f5f7fa99;border:1px solid #ffffffaa;backdrop-filter:blur(16px);border-radius:32px;padding:23px;box-shadow:0 16px 35px #0b1b3d18}
+.cad-bento .process-glass h3{font-size:26px;margin:8px 0}.cad-bento .process-glass p{color:#526078;margin:0;font-size:14px}
+.cad-bento .process-note{background:#dce2ec;color:#354a70;border-radius:24px}
+.cad-bento .project-feature.project-showcase{border-radius:36px;background:var(--glass);border-color:var(--line)}
+.cad-bento .project-cover{border-color:var(--line);background:#e5e9f0}.cad-bento .project-overview>p,.cad-bento .project-details dd{color:#b6c1d5}
+.cad-bento .project-tags span,.cad-bento .status-label{border-color:var(--line);background:#ffffff08;color:#c6cbd6}
+.cad-bento .contact-box{background:linear-gradient(135deg,#0b1b3d,#1e3a8a55);border-color:var(--line);border-radius:36px}
+.cad-bento .contact-context{color:#0b1b3d}
+.cad-bento .site-footer{background:#050d22;position:relative;overflow:hidden;border-radius:0 0 40px 40px;padding-top:95px}
+.cad-bento .footer-watermark{font-size:clamp(65px,14vw,220px);font-weight:700;letter-spacing:-.075em;line-height:.8;text-align:center;color:#ffffff0d;pointer-events:none;white-space:nowrap;margin-bottom:35px}
+.cad-bento .footer-bottom{border-color:var(--line)}
+.cad-bento dialog{color:#0b1b3d;background:#f5f7fa;border-radius:32px;--muted:#526078;--blue:#1e3a8a}
+@media(prefers-reduced-motion:no-preference){@keyframes bento-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes bento-pulse{50%{opacity:.5;box-shadow:0 0 18px #9ca3af}}@keyframes bento-bar{from{transform:scaleY(.15)}to{transform:scaleY(1)}}.cad-bento .stage-floating{animation:bento-float 6s ease-in-out infinite}.cad-bento .signal-dot{animation:bento-pulse 2s ease-in-out infinite}.cad-bento .stage-art{animation:cad-art-in 1.35s var(--curve) both}.cad-bento .cad-revealed .mini-chart div{animation:bento-bar .9s var(--curve) both}.cad-bento .cad-revealed .mini-chart div:nth-child(even){animation-delay:.12s}.cad-bento .button:hover{transform:translateY(-2px)}}
+@media(max-width:1100px){.cad-bento .header-status{display:none}.cad-bento .header-inner{gap:14px}.cad-bento #main-nav{gap:16px;padding:0 16px}.cad-bento .hero-reference>.container{gap:26px;min-height:580px}.cad-bento .hero.hero-reference h1{font-size:clamp(47px,6.7vw,76px)}.cad-bento .bento-automation,.cad-bento .bento-accent{grid-column:span 2}.cad-bento .bento-sites{grid-row:span 1}.cad-bento .process-layout{gap:30px}}
+@media(max-width:760px){.cad-bento{padding:8px}.cad-bento .site-shell,.cad-bento .reference-header{border-radius:28px}.cad-bento .reference-header{border-radius:28px 28px 0 0}.cad-bento .container{width:calc(100% - 38px)}.cad-bento .header-inner{min-height:74px}.cad-bento .header-cta{display:none}.cad-bento #main-nav{position:absolute;top:100%;left:0;right:0;background:#050d22f5;border-radius:24px;padding:15px;gap:0}.cad-bento .hero-reference>.container{display:grid;grid-template-columns:1fr;min-height:0;padding-block:42px 55px;gap:35px}.cad-bento .hero.hero-reference h1{font-size:clamp(44px,11vw,70px)}.cad-bento .hero-reference .lead{font-size:16px}.cad-bento .hero-stage{padding:14px;border-radius:30px}.cad-bento .stage-floating{left:5px;top:18%;max-width:95%}.cad-bento .stage-console{padding:16px}.cad-bento .section{padding-block:55px}.cad-bento .bento-grid{grid-template-columns:1fr;gap:14px}.cad-bento .bento-grid>article{grid-column:auto;grid-row:auto;padding:24px;border-radius:32px}.cad-bento .mini-browser{height:170px}.cad-bento .bento-accent h3{margin-top:20px}.cad-bento #processo{border-radius:40px 40px 0 0}.cad-bento .process-layout{grid-template-columns:1fr;gap:26px}.cad-bento .process-art{min-height:0;max-width:400px;width:100%;margin:auto}.cad-bento .process-glass{padding:18px}.cad-bento .site-footer{padding-top:55px;border-radius:0 0 28px 28px}.cad-bento .footer-watermark{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.cad-bento *,.cad-bento *::before,.cad-bento *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
