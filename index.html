@@ -44,6 +44,71 @@
   .cadentti-glow::after{transition:none}
   .cadentti-glow[data-glow-active]:not(:focus-visible):not(:active)::after{opacity:0}
 }
+
+/* Cadentti — floating navigation skin. Scoped to the institutional header. */
+#header{
+  top:16px;left:24px;right:24px;max-width:1440px;margin-inline:auto;
+  background:rgba(10,10,10,.94);border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.17);
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+  backdrop-filter:blur(14px);
+}
+#header.scrolled{background:rgba(10,10,10,.97);border-color:rgba(255,255,255,.16);box-shadow:0 8px 32px rgba(0,0,0,.27)}
+#header .nav{
+  width:100%;height:62px;margin:0;padding:0 10px 0 22px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:12px;
+}
+#header .brand{justify-self:start;display:inline-flex;align-items:center;gap:3px;line-height:1;min-width:0}
+#header .brand img{display:block;width:148px;height:auto;flex:none}
+#header .brand span{margin-top:0;font-size:9px;line-height:1;letter-spacing:.14em}
+#header #navlinks{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:1.2}
+#header #navlinks a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+  padding:0 13px;border:0;border-radius:999px;background:transparent;
+  color:#c5c8cf;white-space:nowrap;text-decoration:none;
+  transition:background-color .22s ease,color .22s ease,box-shadow .22s ease;
+}
+#header #navlinks a:hover,#header #navlinks a.active,#header #navlinks a:focus-visible{
+  color:#fff;background:rgba(255,255,255,.08);text-decoration:none;
+}
+#header #navlinks a.active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+#header #navlinks a.mobile-contact{display:none}
+#header .nav-cta{
+  justify-self:end;display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;min-height:40px;padding:0 17px;border-radius:999px;
+  font-size:13px;font-weight:600;line-height:1;white-space:nowrap;
+  background:var(--blue);border:1px solid rgba(255,255,255,.24);color:#fff;
+  transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+#header .nav-cta span{margin:0}
+#header .nav-cta:hover{background:#294aa0;border-color:#8fa8e4;box-shadow:0 0 16px #1e3a8a45}
+#header .progress{position:absolute;bottom:0;left:23px;max-width:calc(100% - 46px);height:1px;border-radius:2px;background:#9ca3af;opacity:.5;pointer-events:none}
+html{scroll-padding-top:100px}
+@media(max-width:1080px){
+  #header .nav{padding-left:15px;gap:8px}
+  #header .brand img{width:132px}
+  #header #navlinks a{padding-inline:10px}
+  #header .nav-cta{padding-inline:13px}
+}
+@media(max-width:900px){
+  #header{top:12px;left:14px;right:14px}
+  #header .nav{height:58px;display:flex;justify-content:space-between;padding:0 10px 0 15px;gap:12px}
+  #header .brand img{width:138px}
+  #header .brand span{font-size:8px}
+  #header .nav-cta{display:none}
+  #header .menu{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:0 14px;line-height:1;margin-left:auto;transition:background-color .22s ease,border-color .22s ease}
+  #header #navlinks{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;padding:10px;flex-direction:column;align-items:stretch;gap:3px;background:#101010;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 12px 32px #0005}
+  #header #navlinks.open{display:flex;animation:cadentti-nav-enter .18s ease-out}
+  #header #navlinks a{justify-content:flex-start;padding:0 15px;min-height:44px}
+  #header #navlinks a.mobile-contact{display:inline-flex;background:var(--blue);color:#fff}
+  #header #navlinks a.mobile-contact:hover,#header #navlinks a.mobile-contact.active{background:#294aa0}
+  html{scroll-padding-top:86px}
+}
+@keyframes cadentti-nav-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  #header,#header *{transition:none!important;animation:none!important}
+}
 </style></head>
 <body><a class="skip" href="#main">Pular para conteúdo</a><header id="header"><div class="wrap nav"><a href="#inicio" class="brand" aria-label="Cadentti Labs — início"><img src="assets/marca-9416cfcb.svg" alt="Cadentti" width="194" height="62"><span>LABS</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu <span>+</span></button><nav id="navlinks" aria-label="Navegação principal"><a href="#sobre">Quem somos</a><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a class="mobile-contact" href="#contato">Contato</a></nav><a class="nav-cta cadentti-glow" href="#contato">Vamos conversar <span>↗</span></a></div><div class="progress"></div></header>
 <main id="main"><section class="hero" id="inicio"><video id="cosmic" class="cosmic" muted loop playsinline preload="metadata" poster="assets/poster.webp" aria-hidden="true"><source src="assets/cosmic-river.mp4" type="video/mp4"></video><div class="hero-shade"></div><div class="wrap hero-content"><p class="eyebrow hero-in"><i></i> ESTÚDIO DE SOLUÇÕES WEB</p><h1 class="hero-title"><span data-split>Não siga tendências.</span><span class="silver" data-split>Crie possibilidades.</span></h1><p class="hero-desc hero-in">Tecnologia, estratégia e criatividade<br>para transformar o seu negócio.</p><div class="actions hero-in"><a class="btn primary cadentti-glow" href="#sobre">Conheça a Cadentti <span>↗</span></a><a class="link" href="#solucoes">Explore nossas soluções <span>↓</span></a></div></div><div class="wrap hero-bottom"><span>DESIGN / TECNOLOGIA / DESENVOLVIMENTO</span><a href="#sobre" class="scroll" aria-label="Rolar para quem somos">↓</a><button id="video-toggle" class="video-toggle" aria-pressed="false">▶ Reproduzir fundo</button></div></section>
