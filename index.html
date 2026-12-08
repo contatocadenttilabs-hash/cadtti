@@ -336,9 +336,9 @@ if(media.matches){document.documentElement.dataset.motion='reduced';return}const
     const full=group.getBoundingClientRect().height;
     const end=open?full:full-state.panel.getBoundingClientRect().height;
     if(Math.abs(start-end)<1){settle(group,state,open);return}
-    const duration=open?340:250;
+    const duration=open?520:250;
     const height=group.animate([{height:start+'px'},{height:end+'px'}],{duration,easing,fill:'both'});
-    const fade=state.panel.animate([{opacity},{opacity:open?1:0}],{duration:open?260:180,delay:open?25:0,easing:'ease-out',fill:'both'});
+    const fade=state.panel.animate([{opacity},{opacity:open?1:0}],{duration:open?360:180,delay:open?140:0,easing:'ease-out',fill:'both'});
     state.height=height;state.fade=fade;
     height.onfinish=()=>{if(state.height===height)settle(group,state,open)};
   }
