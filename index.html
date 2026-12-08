@@ -158,6 +158,98 @@ html{scroll-padding-top:18px}
 @media(prefers-reduced-motion:reduce){
   #solucoes .catalog-group>summary::after{transition:none}
 }
+
+/* Cadentti — refined service catalog, scoped to section 03. */
+@font-face{font-family:"Cadentti Controls";src:url("fonts/font-0.woff2") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+#solucoes .catalog-groups{
+  gap:14px;font-family:"Cadentti Controls","DM Sans",system-ui,sans-serif;
+}
+#solucoes .catalog-group{
+  background:#151618;border:1px solid #ffffff20;border-radius:18px;
+  transition:border-color .22s ease;
+}
+#solucoes .catalog-group[open]{border-color:#ffffff36}
+#solucoes .catalog-group>summary{
+  min-height:92px;padding:20px 26px;gap:20px;
+  grid-template-columns:minmax(0,1fr) auto 26px;
+  border-radius:17px;
+}
+#solucoes .catalog-group[open]>summary{background:transparent;border-radius:17px 17px 0 0}
+#solucoes .catalog-group>summary:hover{background:#ffffff07}
+#solucoes .catalog-group>summary .catalog-summary{gap:6px}
+#solucoes .catalog-group>summary .catalog-title{
+  font-size:clamp(18px,1.6vw,23px);font-weight:600;letter-spacing:-.025em;line-height:1.3;color:#f5f7fa;
+}
+#solucoes .catalog-group>summary .catalog-desc{
+  font-size:14px;font-weight:400;line-height:1.6;color:#aeb4bf;
+}
+#solucoes .catalog-group>summary .catalog-count{
+  font-size:12px;font-weight:500;line-height:1.3;color:#b6bdc8;
+  padding:5px 10px;border:1px solid #ffffff19;border-radius:999px;background:#ffffff04;
+}
+#solucoes .catalog-group>summary::after{
+  width:26px;height:26px;display:grid;place-items:center;line-height:1;
+  font-size:20px;font-weight:400;color:#b9c2d2;
+}
+#solucoes .catalog-cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  padding:0 24px 24px;align-items:stretch;
+}
+#solucoes .catalog-card{
+  display:grid;grid-template-rows:auto 1fr auto;justify-items:start;align-items:start;
+  gap:12px;padding:22px;min-width:0;min-height:188px;
+  background:#1b1d20;border:1px solid #ffffff14;border-radius:12px;
+  transition:background-color .22s ease,border-color .22s ease;
+}
+#solucoes .catalog-card:hover,#solucoes .catalog-card:focus-within{
+  background:#202329;border-color:#9ca3af50;
+}
+#solucoes .catalog-card h3{
+  font-family:inherit;font-size:18px;font-weight:600;line-height:1.35;
+  letter-spacing:-.025em;color:#f5f7fa;overflow-wrap:anywhere;
+}
+#solucoes .catalog-card p{
+  margin:0;font-size:14px;font-weight:400;line-height:1.65;color:#bdc2cb;overflow-wrap:anywhere;
+}
+#solucoes .catalog-cta{
+  justify-content:space-between;gap:12px;width:164px;max-width:100%;min-height:44px;
+  margin:6px 0 0;padding:9px 14px;border-radius:8px;
+  font-family:inherit;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:-.01em;
+  background:var(--blue);border-color:#ffffff24;
+}
+#solucoes .catalog-cta::before{
+  content:"";order:2;flex:none;width:7px;height:7px;
+  border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;
+  transform:rotate(45deg);opacity:.8;transition:translate .2s ease;
+}
+#solucoes .catalog-cta:hover::before{translate:2px 0}
+#solucoes .catalog-cta:hover{background:#294aa0;border-color:#91a8e1}
+#solucoes .catalog-footnote{
+  font-family:"Cadentti Controls","DM Sans",system-ui,sans-serif;font-size:14px;
+  font-weight:400;line-height:1.65;color:#aeb4bf;margin-top:22px;
+}
+@media(min-width:1100px){
+  #solucoes #servicos-presenca .catalog-cards,#solucoes #servicos-automacoes .catalog-cards{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:760px){
+  #solucoes .catalog-group>summary{padding:17px 16px;gap:10px;min-height:80px;grid-template-columns:minmax(0,1fr) auto 22px}
+  #solucoes .catalog-group>summary .catalog-title{font-size:17px}
+  #solucoes .catalog-group>summary .catalog-desc{font-size:13px}
+  #solucoes .catalog-group>summary .catalog-count{font-size:11px;padding:4px 7px}
+  #solucoes .catalog-group>summary::after{width:22px;height:22px}
+  #solucoes .catalog-cards{grid-template-columns:minmax(0,1fr);padding:0 12px 12px;gap:10px}
+  #solucoes .catalog-card{padding:18px;min-height:0;gap:9px}
+  #solucoes .catalog-card h3{font-size:17px}
+}
+@media(max-width:360px){
+  #solucoes .catalog-group>summary{padding:15px 12px;gap:7px}
+  #solucoes .catalog-group>summary .catalog-count{padding-inline:4px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #solucoes .catalog-group,#solucoes .catalog-card,#solucoes .catalog-cta::before{transition:none!important}
+}
 </style></head>
 <body><a class="skip" href="#main">Pular para conteúdo</a><header id="header"><div class="wrap nav"><a href="#inicio" class="brand" aria-label="Cadentti Labs — início"><img src="assets/marca-9416cfcb.svg" alt="Cadentti" width="194" height="62"><span>LABS</span></a><button class="menu cadentti-glow" aria-expanded="false" aria-controls="navlinks">Menu <span>+</span></button><nav id="navlinks" aria-label="Navegação principal"><a href="#sobre">Quem somos</a><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a class="mobile-contact cadentti-glow" href="#contato">Contato</a></nav><a class="nav-cta cadentti-glow" href="#contato">Vamos conversar <span>↗</span></a></div><div class="progress"></div></header>
 <main id="main"><section class="hero" id="inicio"><video id="cosmic" class="cosmic" muted loop playsinline preload="metadata" poster="assets/poster.webp" aria-hidden="true"><source src="assets/cosmic-river.mp4" type="video/mp4"></video><canvas id="cadentti-starfield" aria-hidden="true"></canvas><div class="hero-shade"></div><div class="wrap hero-content"><p class="eyebrow hero-in"><i></i> ESTÚDIO DE SOLUÇÕES WEB</p><h1 class="hero-title"><span data-split>Não siga tendências.</span><span class="silver" data-split>Crie possibilidades.</span></h1><p class="hero-desc hero-in">Tecnologia, estratégia e criatividade<br>para transformar o seu negócio.</p><div class="actions hero-in"><a class="btn primary cadentti-glow" href="#sobre">Conheça a Cadentti <span>↗</span></a><a class="link" href="#solucoes">Explore nossas soluções <span>↓</span></a></div></div><div class="wrap hero-bottom"><span>DESIGN / TECNOLOGIA / DESENVOLVIMENTO</span><a href="#sobre" class="scroll cadentti-glow" aria-label="Rolar para quem somos">↓</a><button id="video-toggle" class="video-toggle cadentti-glow" aria-pressed="false">▶ Reproduzir fundo</button></div></section>
