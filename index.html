@@ -350,7 +350,8 @@ function title(h,delay=0){
   const chars=[...h.querySelectorAll('.char')];
   if(!chars.length)return Promise.resolve();
   if(useGsap)return new Promise(resolve=>{gsap.fromTo(chars,{y:24,opacity:0},{y:0,opacity:1,duration:.85,ease:'power3.out',stagger:.023,delay,clearProps:'transform,opacity',onComplete:resolve,onInterrupt:resolve})});
-  if(!canAnimate)return Promise.resolve();
+  if(!canAnimate){chars.forEach(ch=>ch.style.removeProperty('opacity'));return Promise.resolve()}
+  chars.forEach(ch=>ch.style.removeProperty('opacity'));
   const animations=chars.map((ch,i)=>ch.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:680,delay:delay*1000+i*22,easing:ease,fill:'backwards'}));
   return Promise.allSettled(animations.map(x=>x.finished));
 }
@@ -404,13 +405,13 @@ const ready=document.fonts?.ready||Promise.resolve();
 ready.then(()=>{
   if(disabled||media.matches)return;
   groups.forEach(g=>{
+    g.heads.forEach(h=>h.querySelectorAll('.char').forEach(ch=>ch.style.opacity='0'));
     g.paras.forEach(p=>{p.classList.add('cadentti-split-pending');pending.add(p)});
     // Observe the text independently on mobile, so a paragraph below the fold does not animate offscreen.
     const visible=g.paras.map(p=>inView(p));
     watch(g.heads[0],async()=>{
       await Promise.all(g.heads.map((h,i)=>title(h,i*.12)));
       if(disabled)return;
-      const start=performance.now();
       g.paras.forEach(async(p,i)=>{
         await Promise.all([visible[i],wait(i===0?150:600+(i-1)*300)]);
         if(disabled)return;
@@ -434,6 +435,7 @@ if(useGsap){
 media.addEventListener('change',()=>{
   if(!media.matches)return;disabled=true;
   pending.forEach(p=>p.classList.remove('cadentti-split-pending'));pending.clear();
+  headings.forEach(h=>h.querySelectorAll('.char').forEach(ch=>ch.style.removeProperty('opacity')));
   [...running].forEach(cleanup=>cleanup());
   if(useGsap){gsap.killTweensOf(headings.flatMap(h=>[...h.querySelectorAll('.char')]));gsap.set(headings.flatMap(h=>[...h.querySelectorAll('.char')]),{clearProps:'transform,opacity'})}
 });
