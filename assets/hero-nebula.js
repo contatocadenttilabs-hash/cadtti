@@ -22,7 +22,6 @@
     uniform float time;
     uniform vec2 layoutSize;
     uniform vec3 pointer;
-    uniform sampler2D filmGrain;
 
     float ellipse(vec2 point, vec2 center, vec2 radius) {
       return length((point - center) / radius) - 1.0;
@@ -42,10 +41,10 @@
       vec2 leftFlow = vec2(cos(uv.y * 5.1 - time * 1.06), sin(uv.x * 5.8 + time * 1.22));
       float right = ellipse(uv + rightFlow * 0.052,
         vec2(1.045 - cos(time * 0.82) * 0.087, 1.07 - rightPulse * 0.055),
-        vec2(0.44 + 0.13 * portrait + rightPulse * 0.085, 0.62 + rightPulse * 0.090));
+        vec2(0.48 + 0.13 * portrait + rightPulse * 0.085, 0.65 + rightPulse * 0.090));
       float left = ellipse(uv + leftFlow * 0.044,
         vec2(-0.085 + sin(time * 0.67) * 0.077, -0.15 + leftPulse * 0.060),
-        vec2(0.40 + 0.12 * portrait + leftPulse * 0.072, 0.58 + leftPulse * 0.085));
+        vec2(0.43 + 0.12 * portrait + leftPulse * 0.072, 0.61 + leftPulse * 0.085));
       // Use layout pixels so the cursor's radius stays circular at any aspect ratio.
       float reach = clamp(min(layoutSize.x, layoutSize.y) * 0.21, 100.0, 180.0);
       float proximity = 1.0 - smoothstep(0.0, reach, length((uv - pointer.xy) * layoutSize));
@@ -57,17 +56,10 @@
       float overlap = max(glow - abs(left - right), 0.0) / glow;
       float distanceToLight = min(left, right) - overlap * overlap * glow * 0.25;
 
-      // The same grain stays anchored to the screen throughout the animation.
-      vec2 grainUV = uv * layoutSize / (128.0 * 1.20);
-      float grain = texture2D(filmGrain, grainUV).r - 0.5;
-      float fringe = smoothstep(-0.79, -0.46, distanceToLight)
-        * (1.0 - smoothstep(0.16, 0.62, distanceToLight));
-      distanceToLight += grain * fringe * 0.26;
-
       vec3 color = vec3(0.020, 0.027, 0.047);
-      color = mix(color, vec3(0.043, 0.106, 0.239), 1.0 - smoothstep(0.03, 0.65, distanceToLight));
-      color = mix(color, vec3(0.118, 0.227, 0.541), 1.0 - smoothstep(-0.10, 0.30, distanceToLight));
-      color = mix(color, vec3(0.33, 0.50, 0.81), 1.0 - smoothstep(-0.28, 0.045, distanceToLight));
+      color = mix(color, vec3(0.047, 0.126, 0.290), 1.0 - smoothstep(0.04, 0.70, distanceToLight));
+      color = mix(color, vec3(0.135, 0.287, 0.650), 1.0 - smoothstep(-0.11, 0.34, distanceToLight));
+      color = mix(color, vec3(0.36, 0.57, 0.89), 1.0 - smoothstep(-0.28, 0.045, distanceToLight));
       color = mix(color, vec3(0.81, 0.85, 0.92), 1.0 - smoothstep(-0.55, -0.24, distanceToLight));
       color = mix(color, vec3(0.20, 0.29, 0.54), 1.0 - smoothstep(-1.04, -0.64, distanceToLight));
 
@@ -78,13 +70,10 @@
       float ribbonFade = smoothstep(0.09, 0.33, uv.y) * (1.0 - smoothstep(0.84, 1.0, uv.y));
       float ribbonGlow = (1.0 - smoothstep(0.008, 0.16, ribbonDistance)) * ribbonFade;
       float ribbonCore = (1.0 - smoothstep(0.002, 0.045, ribbonDistance)) * ribbonFade;
-      color += vec3(0.050, 0.122, 0.300) * ribbonGlow * 0.64;
-      color += vec3(0.24, 0.35, 0.51) * ribbonCore * 0.34;
-      color += grain * ribbonGlow * 0.073;
-
-      float grainStrength = mix(0.012, 0.23, fringe);
-      color += grain * grainStrength;
-      gl_FragColor = vec4(min(color, vec3(1.0)), 1.0);
+      vec3 light = vec3(0.07, 0.19, 0.44) * ribbonGlow
+        + vec3(0.13, 0.22, 0.34) * ribbonCore;
+      color += (1.0 - color) * light;
+      gl_FragColor = vec4(color, 1.0);
     }
   `;
 
@@ -118,20 +107,6 @@
   const layoutSize = gl.getUniformLocation(program, 'layoutSize');
   const pointerUniform = gl.getUniformLocation(program, 'pointer');
 
-  const grainTexture = gl.createTexture();
-  const grainSize = 128;
-  const grainPixels = new Uint8Array(grainSize * grainSize);
-  let seed = 165341;
-  for (let i = 0; i < grainPixels.length; i++) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    grainPixels[i] = seed >>> 24;
-  }
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, grainTexture);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, grainSize, grainSize, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, grainPixels);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-  gl.uniform1i(gl.getUniformLocation(program, 'filmGrain'), 0);
   gl.enableVertexAttribArray(point);
   gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
 
@@ -168,9 +143,14 @@
   }
 
   function resize() {
-    const ratio = Math.min(devicePixelRatio || 1, 1.5, 1600 / Math.max(canvas.clientWidth, canvas.clientHeight));
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    // Keep high-density screens sharp while bounding the work of each frame.
+    const pixelBudget = width < 768 ? 1800000 : 3200000;
+    const ratio = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(width, height),
+      Math.sqrt(pixelBudget / (width * height)));
+    canvas.width = Math.max(1, Math.floor(width * ratio));
+    canvas.height = Math.max(1, Math.floor(height * ratio));
     gl.viewport(0, 0, canvas.width, canvas.height);
     draw();
   }
