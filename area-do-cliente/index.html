@@ -8,8 +8,9 @@
   <title>Área do Cliente | Cadentti Labs</title>
   <link rel="icon" href="../assets/marca-0a6e6718.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal.css?v=2">
   <script defer src="../assets/hero-nebula.js?v=3"></script>
+  <script defer src="portal-stories.js"></script>
 </head>
 <body>
   <main id="inicio" class="portal">
@@ -47,9 +48,38 @@
         <a class="help" href="../#contato">Falar com a Cadentti</a>
       </section>
 
-      <figure class="portal-art">
+      <div class="portal-art">
         <img src="../assets/portal-cadentti.webp" alt="" fetchpriority="high" width="1122" height="1402">
-      </figure>
+        <section class="story-card" aria-labelledby="story-title" aria-roledescription="carrossel">
+          <h2 id="story-title">Da ideia à prática</h2>
+          <div class="story-slides" id="story-slides">
+            <p class="story-slide">Toda possibilidade começa com uma ideia.</p>
+            <p class="story-slide" aria-hidden="true">Antes de existir no mercado, toda empresa existe na cabeça de alguém.</p>
+            <p class="story-slide" aria-hidden="true">Uma ideia sai do papel quando alguém decide dar o primeiro passo.</p>
+            <p class="story-slide" aria-hidden="true">O primeiro projeto mostra o que ainda precisamos aprender.</p>
+            <p class="story-slide" aria-hidden="true">Na Cadentti, unimos estratégia, design e tecnologia para dar forma às ideias.</p>
+            <p class="story-slide" aria-hidden="true">Antes de escrever código, vale perguntar quem vai usar a solução e por quê.</p>
+            <p class="story-slide" aria-hidden="true">Um teste com pessoas reais faz a ideia avançar e mostra o que precisa mudar.</p>
+            <p class="story-slide" aria-hidden="true">O que hoje é um rascunho pode ser o começo de um negócio.</p>
+            <p class="story-slide" aria-hidden="true">Cada entrega aproxima o projeto de quem vai usá-lo.</p>
+            <p class="story-slide" aria-hidden="true">Não siga tendências. Crie possibilidades.</p>
+          </div>
+          <div class="story-controls" hidden>
+            <span class="story-count" aria-hidden="true">01 / 10</span>
+            <button class="story-button story-prev" type="button" aria-label="Frase anterior" title="Frase anterior" aria-controls="story-slides">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+            <button class="story-button story-toggle" type="button" aria-label="Pausar frases" title="Pausar frases" aria-controls="story-slides">
+              <svg class="story-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.55-.83l10 6.5a1 1 0 0 1 0 1.66l-10 6.5A1 1 0 0 1 8 18.5z"/></svg>
+              <svg class="story-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>
+            </button>
+            <button class="story-button story-next" type="button" aria-label="Próxima frase" title="Próxima frase" aria-controls="story-slides">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="story-announcement" role="status"></p>
+        </section>
+      </div>
     </div>
   </main>
 </body>
