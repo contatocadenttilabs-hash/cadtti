@@ -35,13 +35,17 @@
 
     void main() {
       vec2 uv = gl_FragCoord.xy / size;
-      float breath = sin(time * 0.48);
-      float drift = cos(time * 0.48);
       float portrait = 1.0 - smoothstep(0.65, 1.25, size.x / size.y);
-      float right = ellipse(uv, vec2(1.055 - drift * 0.042, 1.10 - breath * 0.04),
-        vec2(0.29 + 0.22 * portrait + breath * 0.057, 0.51 + drift * 0.068));
-      float left = ellipse(uv, vec2(-0.075 + breath * 0.039, -0.115 + drift * 0.032),
-        vec2(0.31 + 0.22 * portrait + drift * 0.060, 0.51 + breath * 0.078));
+      float rightPulse = sin(time * 0.94);
+      float leftPulse = sin(time * 0.74 + 1.5);
+      vec2 rightFlow = vec2(sin(uv.y * 5.4 + time * 1.40), cos(uv.x * 5.0 - time * 1.15));
+      vec2 leftFlow = vec2(cos(uv.y * 5.1 - time * 1.06), sin(uv.x * 5.8 + time * 1.22));
+      float right = ellipse(uv + rightFlow * 0.052,
+        vec2(1.045 - cos(time * 0.82) * 0.087, 1.07 - rightPulse * 0.055),
+        vec2(0.44 + 0.13 * portrait + rightPulse * 0.085, 0.62 + rightPulse * 0.090));
+      float left = ellipse(uv + leftFlow * 0.044,
+        vec2(-0.085 + sin(time * 0.67) * 0.077, -0.15 + leftPulse * 0.060),
+        vec2(0.40 + 0.12 * portrait + leftPulse * 0.072, 0.58 + leftPulse * 0.085));
       // Use layout pixels so the cursor's radius stays circular at any aspect ratio.
       float reach = clamp(min(layoutSize.x, layoutSize.y) * 0.21, 100.0, 180.0);
       float proximity = 1.0 - smoothstep(0.0, reach, length((uv - pointer.xy) * layoutSize));
@@ -67,9 +71,20 @@
       color = mix(color, vec3(0.81, 0.85, 0.92), 1.0 - smoothstep(-0.55, -0.24, distanceToLight));
       color = mix(color, vec3(0.20, 0.29, 0.54), 1.0 - smoothstep(-1.04, -0.64, distanceToLight));
 
+      // A soft ribbon sweeps across the right side independently of the two clouds.
+      float ribbonCenter = 0.76 + 0.12 * sin(time * 0.83 + uv.y * 4.8)
+        + (uv.y - 0.5) * 0.17;
+      float ribbonDistance = abs(uv.x - ribbonCenter);
+      float ribbonFade = smoothstep(0.09, 0.33, uv.y) * (1.0 - smoothstep(0.84, 1.0, uv.y));
+      float ribbonGlow = (1.0 - smoothstep(0.008, 0.16, ribbonDistance)) * ribbonFade;
+      float ribbonCore = (1.0 - smoothstep(0.002, 0.045, ribbonDistance)) * ribbonFade;
+      color += vec3(0.050, 0.122, 0.300) * ribbonGlow * 0.64;
+      color += vec3(0.24, 0.35, 0.51) * ribbonCore * 0.34;
+      color += grain * ribbonGlow * 0.073;
+
       float grainStrength = mix(0.012, 0.23, fringe);
       color += grain * grainStrength;
-      gl_FragColor = vec4(color, 1.0);
+      gl_FragColor = vec4(min(color, vec3(1.0)), 1.0);
     }
   `;
 
