@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Área do Cliente da Cadentti Labs. Acompanhe projetos, entregas e aprovações.">
+  <title>Área do Cliente | Cadentti Labs</title>
+  <link rel="icon" href="../assets/marca-0a6e6718.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="portal.css">
+  <script defer src="../assets/hero-nebula.js?v=3"></script>
+</head>
+<body>
+  <main id="inicio" class="portal">
+    <div class="hero-nebula" aria-hidden="true"><canvas></canvas></div>
+    <header class="portal-header">
+      <a class="brand" href="../" aria-label="Cadentti Labs, página inicial">
+        <img src="../assets/marca-9416cfcb.svg" alt="" width="194" height="62">
+        <span>LABS</span>
+      </a>
+      <div class="header-actions">
+        <button id="hero-motion-toggle" class="motion-toggle" type="button" aria-label="Animação do fundo" aria-pressed="false" hidden>
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.55-.83l10 6.5a1 1 0 0 1 0 1.66l-10 6.5A1 1 0 0 1 8 18.5z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>
+        </button>
+        <a class="return-link" href="../">Voltar ao site</a>
+      </div>
+    </header>
+
+    <div class="portal-layout">
+      <section class="login" aria-labelledby="login-title">
+        <p class="brand-label">Área do Cliente</p>
+        <h1 id="login-title">Acesse seus projetos.</h1>
+        <p class="intro">Acompanhe o andamento das entregas, os materiais e o que está aguardando sua aprovação.</p>
+
+        <form class="login-form" method="post" aria-label="Acesso à Área do Cliente" aria-describedby="access-status">
+          <fieldset disabled>
+            <label for="email">E-mail</label>
+            <input id="email" type="email" autocomplete="username" placeholder="voce@empresa.com.br">
+            <label for="password">Senha</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+            <button type="submit">Entrar <span aria-hidden="true">↗</span></button>
+          </fieldset>
+        </form>
+        <p class="status" id="access-status"><span aria-hidden="true"></span>Acesso em preparação. As contas serão liberadas por convite.</p>
+        <a class="help" href="../#contato">Falar com a Cadentti</a>
+      </section>
+
+      <figure class="portal-art">
+        <img src="../assets/portal-cadentti.webp" alt="" fetchpriority="high" width="1122" height="1402">
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
