@@ -337,22 +337,23 @@ const groupedParas=new Set(groups.flatMap(g=>g.paras));
 const skipReveal=new Set([...groupedParas,...groups.filter(g=>g.el.matches('.story-copy')).map(g=>g.el)]);
 groups.forEach(g=>g.paras.forEach(p=>{const parent=p.parentElement;if(parent?.matches('.reveal')&&parent.contains(p))skipReveal.add(parent)}));
 const ease='cubic-bezier(.25,1,.5,1)';
-const variants={subtext:{duration:.8,stagger:.05,ease:'power3.out'},text:{duration:.5,stagger:.03,ease:'power2.out'}};
+const variants={subtext:{duration:.55,stagger:.035,ease:'power3.out'},text:{duration:.42,stagger:.025,ease:'power2.out'}};
 const canAnimate=typeof Element.prototype.animate==='function';
 const pending=new Set(),running=new Set();
 let disabled=false;
 function watch(el,fn,margin='0px 0px -10% 0px'){
   if(!('IntersectionObserver' in window)){fn();return}
-  const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();if(!disabled)fn()}},{rootMargin:margin,threshold:0});
+  const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting||e.boundingClientRect.bottom<=0)){io.disconnect();if(!disabled)fn()}},{rootMargin:margin,threshold:0});
   io.observe(el);
 }
-function title(h,delay=0){
+function title(h,delay=0,compact=false){
   const chars=[...h.querySelectorAll('.char')];
   if(!chars.length)return Promise.resolve();
-  if(useGsap)return new Promise(resolve=>{gsap.fromTo(chars,{y:24,opacity:0},{y:0,opacity:1,duration:.85,ease:'power3.out',stagger:.023,delay,clearProps:'transform,opacity',onComplete:resolve,onInterrupt:resolve})});
+  const stagger=compact?Math.min(.012,.16/Math.max(1,chars.length-1)):.023;
+  if(useGsap)return new Promise(resolve=>{gsap.fromTo(chars,{y:24,opacity:0},{y:0,opacity:1,duration:compact?.42:.85,ease:'power3.out',stagger,delay,clearProps:'transform,opacity',onComplete:resolve,onInterrupt:resolve})});
   if(!canAnimate){chars.forEach(ch=>ch.style.removeProperty('opacity'));return Promise.resolve()}
   chars.forEach(ch=>ch.style.removeProperty('opacity'));
-  const animations=chars.map((ch,i)=>ch.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:680,delay:delay*1000+i*22,easing:ease,fill:'backwards'}));
+  const animations=chars.map((ch,i)=>ch.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:compact?420:680,delay:delay*1000+i*(compact?stagger*1000:22),easing:ease,fill:'backwards'}));
   return Promise.allSettled(animations.map(x=>x.finished));
 }
 // Fallback measures actual rendered lines of plain text; the source paragraph is restored after the reveal.
@@ -400,7 +401,7 @@ function paragraph(p,variant){
   nativeLines(p,variant);
 }
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-function inView(el){return new Promise(resolve=>watch(el,resolve,'0px 0px -8% 0px'))}
+function inView(el){return new Promise(resolve=>watch(el,resolve,'0px 0px 48px 0px'))}
 const ready=document.fonts?.ready||Promise.resolve();
 ready.then(()=>{
   if(disabled||media.matches)return;
@@ -410,14 +411,14 @@ ready.then(()=>{
     // Observe the text independently on mobile, so a paragraph below the fold does not animate offscreen.
     const visible=g.paras.map(p=>inView(p));
     watch(g.heads[0],async()=>{
-      await Promise.all(g.heads.map((h,i)=>title(h,i*.12)));
+      await Promise.all(g.heads.map((h,i)=>title(h,i*.06,true)));
       if(disabled)return;
       g.paras.forEach(async(p,i)=>{
-        await Promise.all([visible[i],wait(i===0?150:600+(i-1)*300)]);
+        await Promise.all([visible[i],wait(i*100)]);
         if(disabled)return;
         paragraph(p,i===0?variants.subtext:variants.text);
       });
-    },'0px 0px -12% 0px');
+    },'0px 0px 48px 0px');
   });
 });
 headings.filter(h=>!groupedHeads.has(h)).forEach((h,i)=>{
