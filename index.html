@@ -278,7 +278,7 @@ radial-gradient(ellipse at 0% 106%,#b3bed3 0%,#385eaf 14%,#0b1b3d 28%,transparen
 .hero .video-toggle[aria-pressed="true"] .video-pause-icon{display:block}
 @media(prefers-reduced-motion:reduce){.hero .video-toggle{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/service-examples.css">
+<link rel="stylesheet" href="assets/service-examples.css?v=2">
 </head>
 <body><a class="skip" href="#main">Pular para o conteúdo</a><header id="header"><div class="wrap nav"><a href="#inicio" class="brand" aria-label="Cadentti Labs — início"><img src="assets/marca-9416cfcb.svg" alt="Cadentti" width="194" height="62"><span>LABS</span></a><button class="menu cadentti-glow" aria-expanded="false" aria-controls="navlinks">Menu <span>+</span></button><nav id="navlinks" aria-label="Navegação principal"><a href="#sobre">Quem somos</a><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a class="nav-login" href="area-do-cliente/">Fazer login</a><a class="mobile-contact cadentti-glow" href="#contato">Contato</a></nav><a class="nav-cta cadentti-glow" href="#contato">Vamos conversar</a></div><div class="progress"></div></header>
 <main id="main"><section class="hero" id="inicio"><div class="hero-nebula" aria-hidden="true"><canvas></canvas></div><div class="hero-shade"></div><div class="wrap hero-content"><p class="eyebrow hero-in"><i></i> ESTÚDIO DE SOLUÇÕES WEB</p><h1 class="hero-title"><span data-split>Não siga tendências.</span><span class="silver" data-split>Crie possibilidades.</span></h1><p class="hero-desc hero-in">Tecnologia, estratégia e criatividade<br> para transformar o seu negócio.</p><div class="actions hero-in"><a class="btn primary cadentti-glow" href="#sobre">Conheça a Cadentti</a><a class="link" href="#solucoes">Explore nossas soluções</a></div></div><div class="wrap hero-bottom"><span>DESIGN / TECNOLOGIA / DESENVOLVIMENTO</span><button type="button" id="hero-motion-toggle" class="video-toggle" aria-label="Animação do fundo" title="Ativar animação do fundo" aria-pressed="false" hidden><svg class="video-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5a1 1 0 0 1 1.53-.85l10 6.5a1 1 0 0 1 0 1.7l-10 6.5A1 1 0 0 1 8 18.5z"/></svg><svg class="video-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg></button></div></section>
@@ -289,27 +289,38 @@ radial-gradient(ellipse at 0% 106%,#b3bed3 0%,#385eaf 14%,#0b1b3d 28%,transparen
     <span class="service-examples-label">Nossas soluções</span>
     <h2 id="solucoes-titulo">Desenvolvemos possibilidades.</h2>
     <p>Da primeira campanha ao lançamento de uma plataforma, veja como nossas soluções podem funcionar para o seu negócio.</p>
+    <p class="service-examples-instructions" id="service-examples-instructions" hidden>Segure e arraste as imagens para ver os exemplos.<span class="service-example-position"> Com o foco no carrossel, use as setas do teclado.</span></p>
   </div>
   <div class="service-examples-grid">
     <article class="service-example-card">
-      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de landing pages" data-service-carousel>
-        <figure class="service-example-slide" data-example="Lançamento de café">
-          <img src="assets/service-examples/landing-cafe.webp" alt="Landing page para lançar um café especial, com foto do produto e convite para conhecer a origem." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
-        <figure class="service-example-slide" data-example="Estúdio de arquitetura" hidden>
-          <img src="assets/service-examples/landing-arquitetura.webp" alt="Landing page de um estúdio de arquitetura com fotos de uma residência e botão para agendar uma conversa." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
-        <figure class="service-example-slide" data-example="Inscrição para evento" hidden>
-          <img src="assets/service-examples/landing-evento.webp" alt="Landing page de um evento criativo com palco iluminado e destaque para as inscrições." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
+      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de landing pages" aria-describedby="service-examples-instructions" data-service-carousel>
+        <div class="service-example-track">
+          <figure class="service-example-slide" data-example="Lançamento de café">
+            <img src="assets/service-examples/landing-cafe.webp" alt="Landing page para lançar um café especial, com foto do produto e convite para conhecer a origem." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Estúdio de arquitetura" hidden>
+            <img src="assets/service-examples/landing-arquitetura.webp" alt="Landing page de um estúdio de arquitetura com fotos de uma residência e botão para agendar uma conversa." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Inscrição para evento" hidden>
+            <img src="assets/service-examples/landing-evento.webp" alt="Landing page de um evento criativo com palco iluminado e destaque para as inscrições." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Energia solar residencial" hidden data-crop-footer>
+            <img src="assets/service-examples/landing-solar.webp" alt="Landing page de energia solar com painéis no telhado de uma casa e convite para solicitar uma simulação." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Oficina de massas frescas" hidden data-crop-footer>
+            <img src="assets/service-examples/landing-oficina.webp" alt="Landing page de uma oficina de culinária com preparo de massa artesanal e opção para reservar uma vaga." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Visita a um coworking" hidden data-crop-footer>
+            <img src="assets/service-examples/landing-coworking.webp" alt="Landing page de um espaço compartilhado de trabalho com foto das instalações e botão para agendar uma visita." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <div class="service-example-controls" hidden>
-          <button class="service-example-arrow" type="button" data-step="-1" aria-label="Exemplo anterior de landing page"></button>
-          <p class="service-example-caption" aria-live="polite" aria-atomic="true">
+          <p class="service-example-caption">
             <span data-example-caption>Lançamento de café</span>
-            <span class="service-example-position" data-example-position>Exemplo 1 de 3</span>
-            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span></span>
+            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span><span></span><span></span></span>
           </p>
-          <button class="service-example-arrow" type="button" data-step="1" aria-label="Próximo exemplo de landing page"></button>
+          <button class="service-example-playback" type="button" aria-label="Pausar rolagem automática" data-playing></button>
+          <span class="service-example-position" data-example-status aria-live="polite"></span>
         </div>
       </div>
       <div class="service-example-copy">
@@ -318,24 +329,34 @@ radial-gradient(ellipse at 0% 106%,#b3bed3 0%,#385eaf 14%,#0b1b3d 28%,transparen
       </div>
     </article>
     <article class="service-example-card">
-      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de lojas virtuais" data-service-carousel>
-        <figure class="service-example-slide" data-example="Loja de moda">
-          <img src="assets/service-examples/loja-moda.webp" alt="Loja virtual de moda com uma coleção de peças de linho em uma vitrine de produtos." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
-        <figure class="service-example-slide" data-example="Loja de decoração" hidden>
-          <img src="assets/service-examples/loja-decoracao.webp" alt="Loja virtual de decoração com luminária, vaso e banco de madeira no catálogo." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
-        <figure class="service-example-slide" data-example="Loja de artigos esportivos" hidden>
-          <img src="assets/service-examples/loja-esportes.webp" alt="Loja virtual de artigos esportivos com tênis em destaque e uma vitrine de acessórios para corrida." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
+      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de lojas virtuais" aria-describedby="service-examples-instructions" data-service-carousel>
+        <div class="service-example-track">
+          <figure class="service-example-slide" data-example="Loja de moda">
+            <img src="assets/service-examples/loja-moda.webp" alt="Loja virtual de moda com uma coleção de peças de linho em uma vitrine de produtos." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Loja de decoração" hidden>
+            <img src="assets/service-examples/loja-decoracao.webp" alt="Loja virtual de decoração com luminária, vaso e banco de madeira no catálogo." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Loja de artigos esportivos" hidden>
+            <img src="assets/service-examples/loja-esportes.webp" alt="Loja virtual de artigos esportivos com tênis em destaque e uma vitrine de acessórios para corrida." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Loja de cuidados pessoais" hidden data-crop-footer>
+            <img src="assets/service-examples/loja-beleza.webp" alt="Loja virtual de cuidados pessoais com vitrine para sabonete facial, sérum e creme." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Loja de produtos para pets" hidden data-crop-footer>
+            <img src="assets/service-examples/loja-pets.webp" alt="Loja virtual para pets com cachorro em destaque e vitrine de peitoral, tigela e brinquedo." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Loja de papelaria" hidden data-crop-footer>
+            <img src="assets/service-examples/loja-papelaria.webp" alt="Loja virtual de papelaria com cadernos, planner e conjunto de canetas na vitrine." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <div class="service-example-controls" hidden>
-          <button class="service-example-arrow" type="button" data-step="-1" aria-label="Exemplo anterior de loja virtual"></button>
-          <p class="service-example-caption" aria-live="polite" aria-atomic="true">
+          <p class="service-example-caption">
             <span data-example-caption>Loja de moda</span>
-            <span class="service-example-position" data-example-position>Exemplo 1 de 3</span>
-            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span></span>
+            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span><span></span><span></span></span>
           </p>
-          <button class="service-example-arrow" type="button" data-step="1" aria-label="Próximo exemplo de loja virtual"></button>
+          <button class="service-example-playback" type="button" aria-label="Pausar rolagem automática" data-playing></button>
+          <span class="service-example-position" data-example-status aria-live="polite"></span>
         </div>
       </div>
       <div class="service-example-copy">
@@ -344,24 +365,34 @@ radial-gradient(ellipse at 0% 106%,#b3bed3 0%,#385eaf 14%,#0b1b3d 28%,transparen
       </div>
     </article>
     <article class="service-example-card">
-      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de SaaS e aplicativos web" data-service-carousel>
-        <figure class="service-example-slide" data-example="Gestão de projetos">
-          <img src="assets/service-examples/saas-projetos.webp" alt="Aplicativo de gestão de projetos com um quadro Kanban de tarefas em colunas." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
-        <figure class="service-example-slide" data-example="Gestão financeira" hidden>
-          <img src="assets/service-examples/saas-financas.webp" alt="Painel financeiro com indicadores em reais e um gráfico de evolução." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
-        <figure class="service-example-slide" data-example="Agendamento online" hidden>
-          <img src="assets/service-examples/saas-agenda.webp" alt="Aplicativo de agendamento com calendário semanal e horários reservados." width="768" height="832" loading="lazy" decoding="async">
-        </figure>
+      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de SaaS e aplicativos web" aria-describedby="service-examples-instructions" data-service-carousel>
+        <div class="service-example-track">
+          <figure class="service-example-slide" data-example="Gestão de projetos">
+            <img src="assets/service-examples/saas-projetos.webp" alt="Aplicativo de gestão de projetos com um quadro Kanban de tarefas em colunas." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Gestão financeira" hidden>
+            <img src="assets/service-examples/saas-financas.webp" alt="Painel financeiro com indicadores em reais e um gráfico de evolução." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Agendamento online" hidden>
+            <img src="assets/service-examples/saas-agenda.webp" alt="Aplicativo de agendamento com calendário semanal e horários reservados." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Gestão de estoque" hidden data-crop-footer>
+            <img src="assets/service-examples/saas-estoque.webp" alt="Aplicativo de gestão de estoque com lista de produtos, saldos e situação de cada item." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="CRM comercial" hidden data-crop-footer>
+            <img src="assets/service-examples/saas-crm.webp" alt="Painel comercial com gráfico das etapas do funil de vendas e lista de oportunidades." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service-example-slide" data-example="Portal do cliente" hidden data-crop-footer>
+            <img src="assets/service-examples/saas-portal.webp" alt="Portal do cliente com linha do tempo do projeto, atualizações e lista de documentos." width="768" height="832" draggable="false" loading="lazy" decoding="async">
+          </figure>
+        </div>
         <div class="service-example-controls" hidden>
-          <button class="service-example-arrow" type="button" data-step="-1" aria-label="Exemplo anterior de aplicativo web"></button>
-          <p class="service-example-caption" aria-live="polite" aria-atomic="true">
+          <p class="service-example-caption">
             <span data-example-caption>Gestão de projetos</span>
-            <span class="service-example-position" data-example-position>Exemplo 1 de 3</span>
-            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span></span>
+            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span><span></span><span></span></span>
           </p>
-          <button class="service-example-arrow" type="button" data-step="1" aria-label="Próximo exemplo de aplicativo web"></button>
+          <button class="service-example-playback" type="button" aria-label="Pausar rolagem automática" data-playing></button>
+          <span class="service-example-position" data-example-status aria-live="polite"></span>
         </div>
       </div>
       <div class="service-example-copy">
@@ -644,5 +675,5 @@ media.addEventListener('change',()=>{
   },{passive:true});
 })();
 </script>
-<script defer src="assets/service-examples.js"></script>
+<script defer src="assets/service-examples.js?v=2"></script>
 </body></html>
