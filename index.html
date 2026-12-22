@@ -1,679 +1,865 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0a"><title>Cadentti Labs — Crie possibilidades.</title><meta name="description" content="Cadentti Labs. Sites, sistemas web e automações para transformar o seu negócio."><link rel="icon" href="assets/marca-0a6e6718.svg"><style>:root{--navy:#0b1b3d;--blue:#1e3a8a;--silver:#9ca3af;--ice:#f5f7fa;--ink:#0a0a0a;--graphite:#222222;--metal:#343434;--dark-text:#d6d6d6;--muted:#53617a;--line:#d7dce5;--font:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.65 var(--font);background:var(--ink);color:var(--ice)}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #728fe0;outline-offset:5px}img{max-width:100%;display:block}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.045em}p{max-width:650px}button{border:0}.wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}.skip{position:fixed;top:-80px;left:16px;z-index:99;background:#fff;color:var(--navy);padding:12px}.skip:focus{top:12px}#header{position:fixed;top:0;inset-inline:0;z-index:20;background:linear-gradient(#0a0a0aa8,transparent);transition:background .3s,backdrop-filter .3s}#header.scrolled{background:#0a0a0aee;backdrop-filter:blur(18px)}.nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.brand img{width:170px;height:auto}.brand span{font-size:10px;letter-spacing:.18em;color:#c4c9d4;margin-top:9px}.nav nav{display:flex;gap:30px;font-size:14px;color:#c9cdd6}.nav nav a:hover,.nav nav a.active{color:white;text-decoration:underline;text-underline-offset:6px}.nav-cta{font-size:13px;border-radius:99px;padding:11px 18px;white-space:nowrap;transition:.25s}.nav-cta span{margin-left:10px}.menu{display:none;border-radius:99px;padding:8px 13px}.progress{height:1px;background:#c9ced8;width:0}.hero{position:relative;min-height:100svh;min-height:max(700px,100svh);display:flex;align-items:center;overflow:hidden;isolation:isolate;background:#06080e}.hero-shade{position:absolute;inset:0}.hero-shade{z-index:-1;background:linear-gradient(90deg,#000c 0%,#0006 40%,transparent 80%),linear-gradient(0deg,#000b 0%,transparent 20%,transparent 85%,#0004 100%)}.hero-content{padding-block:130px 145px}.eyebrow,.section-tag,.hero-bottom,.num,.values small,.footer-end,.choice-result small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:10px;color:#c6cbd6;margin-bottom:25px}.eyebrow i{display:inline-block;width:24px;height:1px;background:currentColor}.hero-title{font-size:clamp(45px,6vw,92px);letter-spacing:-.065em;line-height:1.04;font-weight:500;max-width:1000px}.hero-title>span{display:block}.silver{color:#b9bfca}.hero-desc{font-size:clamp(17px,1.5vw,22px);line-height:1.65;color:#d1d5dc;margin:27px 0 31px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:26px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;border-radius:99px;font-size:14px;font-weight:600;min-height:52px;padding:13px 23px;transition:transform .25s,background .25s,color .25s,border-color .25s}.btn:hover{transform:translateY(-3px)}
-/* Brand controls above light and dark surfaces. */
-.btn,.nav-cta,.menu,.video-toggle,.scroll,.nav nav a.mobile-contact{
-  background:var(--blue);color:#fff;border:1px solid #ffffff65
-}
-.outline{border-color:#9ca3af}
-.btn:hover,.nav-cta:hover,.menu:hover,.video-toggle:hover,.scroll:hover,.nav nav a.mobile-contact:hover{
-  background:#294aa0;color:#fff
-}
-:where(a,button,input,select,textarea,summary):focus-visible{
-  outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #111
-}
-.link{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:14px;border-bottom:1px solid #9ca3af;padding-bottom:4px;transition:border-color .2s}.link:hover{border-color:currentColor}.hero-bottom{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff29;padding-top:19px;color:var(--dark-text);gap:20px}.scroll{position:absolute;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px}.video-toggle{font-size:11px;padding:8px 12px;border-radius:99px;white-space:nowrap}.section{padding:100px 0}.light{background:#f5f7fa;color:#0b1b3d}.navy,.ink{background:radial-gradient(ellipse at top right,var(--graphite),var(--ink) 78%);color:var(--ice)}.section-tag{display:flex;justify-content:space-between;gap:20px;border-top:1px solid currentColor;padding-top:16px;margin-bottom:52px;opacity:.65}.section h2{font-size:clamp(38px,5.1vw,75px);line-height:1.04;letter-spacing:-.055em;max-width:820px}.section h3{font-size:clamp(23px,2.7vw,38px)}.accent{color:#536889}.split-layout{display:grid;grid-template-columns:1.12fr 1fr;gap:8%;align-items:start}.split-layout p{margin:18px 0;color:#53617a}.split-layout .big-copy,.big-copy{font-size:22px;line-height:1.55}.split-layout .big-copy{color:inherit;margin-top:0}.intro .link{margin-top:14px}.dark-link{color:#1e3a8a}.story{display:grid;grid-template-columns:1fr 1.1fr;gap:8%;margin-top:85px;border-top:1px solid #d7dce5;padding-top:48px}.story .eyebrow{color:#53617a}.story h3{max-width:460px;font-size:37px}.founders{display:grid;grid-template-columns:1fr 1fr;gap:16px}.portrait{position:relative;aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#e6ebf3;border:1px dashed #aab6ca;color:#667995;border-radius:12px}.portrait>span{position:absolute;top:12px;left:14px;font-size:11px}.portrait small{font-size:12px}.founder h4{font-size:24px;margin-top:15px}.founder>p{font-size:14px;color:#53617a}.section-head{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:45px}.section-head>p{max-width:350px;color:var(--dark-text)}.service-list{border-top:1px solid #ffffff28}.service{display:grid;grid-template-columns:58px 1fr 210px;align-items:center;gap:28px;padding:32px 14px;border-bottom:1px solid #ffffff28;transition:background .3s,padding .3s}.service:hover{background:#ffffff07;padding-inline:22px}.num{align-self:start;color:var(--silver);margin-top:8px}.service-body h3{font-size:34px}.service-body p{color:var(--dark-text);margin:10px 0 14px}.service-body a{font-size:13px;color:#f5f7fa;text-decoration:underline;text-underline-offset:4px}.service-art{width:100%;max-width:180px;justify-self:end}.service-art svg{width:100%;fill:none;stroke:#a7b4c8;stroke-width:1;transition:transform .3s}.service:hover svg{transform:scale(1.06)}.service-end{margin-top:26px;color:var(--dark-text)}.choice-list{border-top:1px solid var(--line)}.choice-list button{display:flex;justify-content:space-between;gap:18px;width:100%;padding:20px 8px;text-align:left;color:#0b1b3d;background:none;border-bottom:1px solid var(--line);transition:background .2s}.choice-list button[aria-pressed=true]{background:var(--blue);color:#fff;padding-inline:14px;font-weight:600}.choice-list button:hover:not([aria-pressed=true]){background:#e9eef6}.choice-result{padding:24px;background:#e8edf5;border-radius:14px;margin-top:22px}.choice-result small{color:#52617a}.choice-result h3{font-size:26px;margin-top:10px}.choice-result p{margin:10px 0}.project{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border:1px solid #ffffff26;border-radius:18px;overflow:hidden}.ritmo-visual{background:#e8eee1;color:#344c34;min-height:470px;padding:27px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}.ritmo-visual>span,.ritmo-visual>small{font-size:10px;letter-spacing:.08em}.ritmo-screen{max-width:410px;width:100%;align-self:center;background:#fbfdf7;border:1px solid #c5d2bb;border-radius:15px;padding:22px;box-shadow:0 18px 44px #233b2520;transform:rotate(-2deg);transition:transform .4s}.project:hover .ritmo-screen{transform:rotate(0)}.ritmo-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d4decd;padding-bottom:10px;margin-bottom:22px}.ritmo-nav b{font-size:25px;letter-spacing:-.06em}.ritmo-nav small{font-size:8px}.ritmo-screen h3{font-size:35px;margin-bottom:20px}.ritmo-week{display:flex;gap:5px;justify-content:space-between;margin-bottom:16px}.ritmo-week span{font-size:9px;background:#e6eddd;border-radius:5px;padding:8px;flex:1;text-align:center}.ritmo-row{display:flex;justify-content:space-between;border-top:1px solid #d4decd;padding:11px 0;font-size:12px}.ritmo-row b{font-weight:500}.project-copy{padding:40px;align-self:center}.project-copy .eyebrow{font-size:10px;margin-bottom:18px}.project-copy h3{font-size:57px}.project-copy p{color:var(--dark-text);margin:15px 0}.project-copy .big-copy{color:#f5f7fa}.project-copy .btn{margin-top:10px}.next-project{margin-top:18px;border:1px dashed #8290aa;border-radius:18px;min-height:155px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--dark-text)}.next-project h3{font-size:25px;color:#e4e8f0;margin:8px 0}.next-project>small{font-size:10px;white-space:nowrap}.method-symbol{display:grid;place-items:center;width:100%;height:200px;margin-top:30px;background:radial-gradient(ellipse,#fff,#e7ecf3);border-radius:15px}.method-symbol img{width:250px}.steps{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:17px;padding:21px 0;cursor:pointer;list-style:none;font-weight:500;font-size:18px;line-height:1.4}summary::-webkit-details-marker{display:none}summary span{display:grid;place-items:center;width:35px;height:35px;border:1px solid #aab6ca;border-radius:50%;flex:none;font-size:12px;color:#53617a}summary i{margin-left:auto;font-style:normal;font-size:24px;font-weight:400;flex:none;transition:transform .2s}details[open] summary i{transform:rotate(45deg)}.steps details p{margin:0 0 22px 52px;color:#53617a}.faq details p{margin-left:0}.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:42px}.values article{overflow-wrap:break-word;border:1px solid #ffffff29;border-radius:14px;padding:24px 20px;background:#ffffff05;transition:transform .3s,border-color .3s}.values article:hover{transform:translateY(-4px);border-color:#9ca3af}.values small{color:#9ca3af}.values h3{font-size:25px;margin:25px 0 12px}.values p{color:var(--dark-text);font-size:15px}.contact{background:radial-gradient(ellipse at 20% 35%,var(--metal),var(--ink) 76%)}.contact .split-layout p{color:var(--dark-text)}.contact .big-copy{margin-top:25px}.contact-form{display:grid;gap:12px;padding:30px;border-radius:16px;background:#ffffff06;border:1px solid #ffffff25}.contact-form label{font-size:13px;color:var(--dark-text)}.contact-form input,.contact-form select,.contact-form textarea{width:100%;background:#131313;color:#f5f7fa;border:1px solid #ffffff32;border-radius:8px;padding:12px 13px}.contact-form textarea{resize:vertical}.contact-form .btn{margin-top:7px}.contact-form .form-note,#form-status{font-size:12px;color:var(--dark-text);margin:0}#draft-output{display:grid;gap:10px}#draft-output[hidden]{display:none}footer{background:var(--ink);padding:42px 0 60px}.footer-main,.footer-end{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-main>p{font-size:14px;color:var(--dark-text)}.footer-end{border-top:1px solid #ffffff22;margin-top:28px;padding-top:20px;color:#9ca3af;flex-wrap:wrap;font-size:10px}.draft{font-size:13px!important;line-height:1.6!important;letter-spacing:0!important;text-transform:none!important;color:#53617a!important;background:#e9eef5;border-left:2px solid #7b91b4;padding:12px 14px;margin-top:16px!important;border-radius:0 7px 7px 0}.navy .draft,.ink .draft,.contact .draft,footer .draft{color:var(--dark-text)!important;background:#ffffff0b;border-color:#9ca3af}.review-toggle{position:fixed;right:18px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;color:#e4eaf5;background:#14233aee;backdrop-filter:blur(10px);border:1px solid #8496b56b;border-radius:99px;padding:10px 15px;box-shadow:0 8px 30px #0003;font-size:12px}.review-toggle span{width:7px;height:7px;background:#c9d6ec;border-radius:50%}body:not(.review) .draft,body:not(.review) .next-project,body:not(.review) .story{display:none}body:not(.review) .review-toggle span{background:#75849e}.word{display:inline-block;white-space:nowrap}.char{display:inline-block}.no-js{background:#fff;color:#0b1b3d;padding:20px}.motion-ready .fallback-hide{opacity:0;transform:translateY(22px)}
-@media(max-width:1000px){.wrap{width:calc(100% - 72px)}.nav nav{gap:18px}.brand img{width:150px}.section{padding:80px 0}.service{grid-template-columns:42px 1fr 150px}.values{grid-template-columns:repeat(2,minmax(0,1fr))}.project-copy{padding:26px}.hero-title{font-size:clamp(42px,6.9vw,76px)}}@media(max-width:760px){html{scroll-padding-top:70px}.wrap{width:calc(100% - 42px)}.nav{height:70px;gap:10px}.brand img{width:139px}.brand span{font-size:8px}.menu{display:flex;gap:10px;align-items:center;margin-left:auto;font-size:14px}.nav nav{display:none;position:absolute;top:70px;inset-inline:0;padding:20px;background:#0a0a0af5;flex-direction:column}.nav nav.open{display:flex}.nav-cta{display:none}.hero{min-height:max(660px,100svh)}.hero-shade{background:linear-gradient(90deg,#000b,#0005 70%),linear-gradient(0deg,#0009,transparent 25%)}.hero-content{padding-block:110px 120px}.hero-title{font-size:clamp(40px,8.6vw,66px);line-height:1.1}.hero-desc br{display:none}.actions{gap:14px;align-items:flex-start;flex-direction:column}.hero-bottom{bottom:26px}.hero-bottom>span{font-size:8px;max-width:120px}.scroll{width:33px;height:33px;font-size:16px}.video-toggle{font-size:10px;padding:7px}.section{padding:58px 0}.section-tag{font-size:9px;margin-bottom:32px;letter-spacing:.09em}.section h2{font-size:clamp(35px,9vw,55px)}.split-layout,.story,.project{grid-template-columns:1fr;gap:24px}.story{margin-top:45px;padding-top:32px}.section-head{display:block;margin-bottom:30px}.section-head>p{margin-top:17px}.section .big-copy{font-size:19px}.service{grid-template-columns:30px 1fr;gap:12px;padding:23px 0}.service:hover{padding-inline:0}.service-art{display:none}.service-body h3{font-size:26px}.founders{gap:10px}.founder h4{font-size:20px}.portrait{aspect-ratio:1}.ritmo-visual{padding:20px;min-height:390px}.next-project{display:block}.next-project>small{display:block;margin-top:15px}.values{gap:10px}.values article{padding:17px 14px}.values h3{font-size:21px;margin:16px 0 8px}.values p{font-size:13px}.contact-form{padding:20px}.footer-main{align-items:flex-start;flex-direction:column}.footer-end{gap:12px}.review-toggle{right:10px;bottom:10px;font-size:11px}.section-tag span:last-child{text-align:right}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.motion-ready .fallback-hide{opacity:1;transform:none}}
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth bg-black text-white antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadentti Labs — Não siga tendências. Crie possibilidades.</title>
+    <meta name="description" content="Sites e landing pages rápidos, sob medida e prontos para converter — sem burocracia.">
 
-.mobile-contact{display:none}
-.nav nav a.mobile-contact{display:inline-block;border-radius:99px;padding:8px 13px}@media(max-width:760px){.mobile-contact{display:block}}
-.contact-alternative{margin-top:1.25rem;color:var(--dark-text)}.contact-alternative a{display:inline-block;color:var(--ice);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}.contact-form[hidden]{display:none}.whatsapp-actions{display:flex;flex-wrap:wrap;gap:10px}.whatsapp-actions .btn{justify-content:center}@media(max-width:540px){.whatsapp-actions .btn{width:100%}}.catalog-groups{display:grid;gap:12px}.catalog-group{overflow:hidden;border:1px solid #ffffff3b;border-radius:16px;background:#141414;scroll-margin-top:8px}.catalog-group>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;gap:16px;min-height:76px;padding:16px 22px;list-style:none;cursor:pointer}.catalog-group>summary::-webkit-details-marker{display:none}.catalog-group>summary:focus-visible{outline-offset:-4px}.catalog-group>summary:hover,.catalog-group[open]>summary{background:#ffffff0b}.catalog-group>summary::after{content:'+';font-size:22px;text-align:center;color:var(--ice);line-height:1}.catalog-group[open]>summary::after{content:'−'}.catalog-summary{display:grid;gap:3px}.catalog-title{font-size:clamp(1.1rem,2vw,1.45rem);font-weight:600;line-height:1.22}.catalog-desc,.catalog-count{color:var(--dark-text);font-size:.875rem}.catalog-count{white-space:nowrap}.catalog-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px 14px}.catalog-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border:1px solid #ffffff29;border-radius:10px;background:#ffffff08;min-width:0}.catalog-card h3{font-size:1.2rem;letter-spacing:-.015em}.catalog-card p{color:var(--dark-text);font-size:.9375rem}.catalog-cta{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;margin-top:auto;color:white;background:var(--blue);border-radius:7px;font-weight:600;font-size:.875rem}.catalog-cta:hover{background:#24499f}.catalog-footnote{margin-top:20px;color:var(--dark-text)}@media(max-width:650px){.catalog-cards{grid-template-columns:1fr}.catalog-group>summary{grid-template-columns:minmax(0,1fr) 18px;gap:8px;padding:14px}.catalog-count{display:none}}
-/* Scoped catalog and portfolio corrections */
-.catalog-group > summary span{display:block;width:auto;height:auto;border:0;border-radius:0;flex:initial;place-items:initial;min-width:0;color:inherit}
-.catalog-group > summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;min-height:76px;gap:16px;padding:16px 22px}
-.catalog-group > summary .catalog-summary{display:grid;gap:5px;min-width:0}
-.catalog-group > summary .catalog-title{color:var(--ice);font-size:clamp(1.1rem,2vw,1.45rem);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-.catalog-group > summary .catalog-desc{color:var(--dark-text);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
-.catalog-group > summary .catalog-count{color:var(--dark-text);font-size:.875rem;line-height:1.4;white-space:nowrap;justify-self:end}
-.ritmo-device-visual{position:relative;min-height:0;padding:0;gap:0;background:#151515;color:var(--ice);justify-content:center;overflow:hidden}
-.ritmo-device-visual img{display:block;width:100%;height:auto;object-fit:contain;margin:auto 0}
-.ritmo-device-visual > small{display:block;padding:12px 18px;background:#151515;color:var(--dark-text);font-size:11px;line-height:1.4;letter-spacing:0}
-@media(max-width:650px){.catalog-group > summary{grid-template-columns:minmax(0,1fr) auto 18px;gap:8px;padding:14px;min-height:0}.catalog-group > summary .catalog-count{display:block;font-size:.75rem}.catalog-group > summary .catalog-desc{font-size:.8125rem}.catalog-group > summary .catalog-title{font-size:1rem}.ritmo-device-visual{min-height:0;padding:0}}
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-/* Cadentti Labs — pointer-responsive border, inspired by Aceternity Glowing Effect. */
-.cadentti-glow{position:relative;isolation:isolate;--glow-x:50%;--glow-y:0%}
-@supports (mask-composite:exclude){
-  .cadentti-glow::after{
-    content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;
-    pointer-events:none;opacity:0;
-    background:radial-gradient(ellipse 110px 75px at var(--glow-x) var(--glow-y),#fff 0%,#dce5f7 19%,#789af0 40%,#3156b8 64%,transparent 100%);
-    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-    mask-composite:exclude;transition:opacity .22s ease;
-  }
-  .cadentti-glow[data-glow-active]::after,.cadentti-glow:focus-visible::after,.cadentti-glow:active::after{opacity:1}
-}
-@media(prefers-reduced-motion:reduce){
-  .cadentti-glow::after{transition:none}
-  .cadentti-glow[data-glow-active]:not(:focus-visible):not(:active)::after{opacity:0}
-}
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        hairline: 'rgba(255, 255, 255, 0.10)',
+                        subtle: 'rgba(255, 255, 255, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Base dark aesthetic & typography refinements */
+        html, body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
 
-/* Cadentti — stationary navigation, scoped to the institutional header. */
-@font-face{font-family:"Cadentti Nav";src:url("fonts/font-1.woff2") format("truetype");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:"Cadentti Nav";src:url("fonts/font-2.woff2") format("truetype");font-style:normal;font-weight:600;font-display:swap}
-#header,#header.scrolled{
-  position:absolute;top:22px;left:28px;right:28px;max-width:1440px;
-  margin-inline:auto;background:#101113;
-  border:1px solid #ffffff15;border-radius:999px;
-  box-shadow:0 5px 20px #0003;backdrop-filter:none;
-  font-family:"Cadentti Nav","DM Sans",system-ui,sans-serif;
-  font-weight:500;line-height:1.25;
-}
-#header .nav{
-  width:100%;height:66px;margin:0;padding:0 10px 0 20px;
-  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-  align-items:center;gap:16px;
-}
-#header .brand{justify-self:start;display:inline-flex;align-items:center;gap:3px;line-height:1;min-width:0}
-#header .brand img{display:block;width:152px;height:auto;flex:none}
-#header .brand span{margin:0;font-size:9px;font-weight:600;line-height:1;letter-spacing:.13em}
-#header #navlinks{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.25}
-#header #navlinks a{
-  display:inline-flex;align-items:center;justify-content:center;min-height:42px;
-  padding:0 13px;border:0;border-radius:999px;background:transparent;
-  color:#c9ccd1;font-family:inherit;font-size:14px;font-weight:500;letter-spacing:-.015em;
-  white-space:nowrap;text-decoration:none;line-height:1.25;
-  transition:background-color .2s ease,color .2s ease;
-}
-#header #navlinks a:hover,#header #navlinks a.active,#header #navlinks a:focus-visible{
-  color:#fff;background:#ffffff0b;text-decoration:none;
-}
-#header #navlinks a.nav-login{border:1px solid #8da9e350;color:#e1eaff}
-#header #navlinks a.mobile-contact{display:none!important}
-#header .nav-cta{
-  justify-self:end;display:inline-flex;align-items:center;justify-content:center;
-  gap:12px;height:44px;min-height:44px;padding:0 19px;border-radius:999px;
-  font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-.015em;
-  line-height:1.25;white-space:nowrap;background:var(--blue);border:1px solid #ffffff24;color:#fff;
-  transition:background-color .2s ease,border-color .2s ease;
-}
-#header .nav-cta span{margin:0;display:inline-flex;align-items:center;line-height:1;font-size:14px}
-#header .nav-cta:hover{background:#294aa0;border-color:#8fa8e4}
-#header .progress{display:none}
-html{scroll-padding-top:18px}
-@media(max-width:1120px){
-  #header .nav{padding-left:15px;gap:8px}
-  #header .brand img{width:134px}
-  #header #navlinks{gap:2px}
-  #header #navlinks a{padding-inline:10px}
-  #header .nav-cta{padding-inline:15px}
-}
-@media(max-width:940px){
-  #header,#header.scrolled{top:14px;left:14px;right:14px}
-  #header .nav{height:62px;display:flex;justify-content:space-between;padding:0 9px 0 15px;gap:12px}
-  #header .brand img{width:138px}
-  #header .brand span{font-size:8px}
-  #header .nav-cta{display:none}
-  #header .menu{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.25;margin-left:auto;transition:background-color .2s ease,border-color .2s ease}
-  #header #navlinks{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;padding:10px;flex-direction:column;align-items:stretch;gap:3px;background:#101113;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 12px 32px #0005}
-  #header #navlinks.open{display:flex;animation:cadentti-nav-enter .18s ease-out}
-  #header #navlinks a{justify-content:flex-start;padding:0 15px;min-height:44px}
-  #header #navlinks a.mobile-contact{display:inline-flex!important;background:var(--blue);color:#fff}
-  #header #navlinks a.mobile-contact:hover,#header #navlinks a.mobile-contact.active{background:#294aa0}
-}
-@keyframes cadentti-nav-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){
-  #header,#header *,#header *::after{transition:none!important;animation:none!important}
-}
+        /* Subtle scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
 
-/* Cadentti — unified interactive controls and layered cosmic depth. */
-@font-face{font-family:"Cadentti Controls";src:url("fonts/font-1.woff2") format("truetype");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:"Cadentti Controls";src:url("fonts/font-2.woff2") format("truetype");font-style:normal;font-weight:600;font-display:swap}
-.btn,.catalog-cta,.choice-list button,.video-toggle,.scroll{
-  font-family:"Cadentti Controls","DM Sans",system-ui,sans-serif;letter-spacing:-.012em;
-  transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
-}
-.btn,.catalog-cta{font-weight:600;border:1px solid #ffffff38;background-color:var(--blue);color:#fff}
-.btn:hover{transform:translateY(-2px)}
-.catalog-cta{border-radius:9px}
-.btn:hover,.catalog-cta:hover,.video-toggle:hover{background-color:#294aa0;border-color:#91a8e1}
-.choice-list button{border-radius:8px;font-weight:500}
-.choice-list button[aria-pressed=true]{font-weight:600}
-.choice-list button:hover:not([aria-pressed=true]){background:#e9eef6}
-.cadentti-glow::after{background:radial-gradient(ellipse 115px 85px at var(--glow-x) var(--glow-y),#f5f7fa 0%,#c7d6f4 21%,#7496e6 43%,#3156b8 68%,transparent 100%)}
-.hero .scroll.cadentti-glow{position:absolute}
-.catalog-group>summary,.faq summary,.link{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
-.catalog-group>summary:hover{background:#ffffff0d}
-.link:hover{color:inherit;border-color:currentColor}
-.hero-nebula{position:absolute;inset:0;pointer-events:none;z-index:-2;background:
-radial-gradient(ellipse at 99% 0%,#cbd5e4 0%,#5f83ce 12%,#1e3a8a 23%,transparent 59%),
-radial-gradient(ellipse at 0% 106%,#b3bed3 0%,#385eaf 14%,#0b1b3d 28%,transparent 60%),#06080e}
-.hero-nebula canvas{width:100%;height:100%;display:block;visibility:hidden}
-.hero-nebula canvas.is-active{visibility:visible}
-.hero .hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 42%,rgba(0,0,0,.07) 82%),linear-gradient(0deg,#000a 0%,transparent 28%,transparent 76%,#0005 100%)}
-.hero .hero-shade::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,transparent 12%,#0009 42%,#0008 89%,transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 26%,#000 58%,transparent 78%);
-  mask-image:linear-gradient(180deg,transparent 8%,#000 26%,#000 58%,transparent 78%);
-}
-@media(max-width:760px){
-  .hero .hero-shade{background:linear-gradient(90deg,#000b,#0005 70%),linear-gradient(0deg,#0009,transparent 25%)}
-  .catalog-cta{min-height:44px}
-}
-@media(prefers-reduced-motion:reduce){
-  .btn,.catalog-cta,.choice-list button,.video-toggle,.scroll,.link,.catalog-group>summary{transition:none!important;transform:none}
-  .hero .scroll{transform:translateX(-50%)}
-}
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-/* Cadentti — gentle catalog accordion transitions, scoped to section 03. */
-#solucoes .catalog-group[data-catalog-motion]>.catalog-cards{overflow:hidden}
-#solucoes .catalog-group[data-catalog-closing]>summary::after{content:'+'}
-#solucoes .catalog-group>summary::after{transition:color .2s ease}
-#solucoes .catalog-group>summary:hover::after{color:#a9c0f4}
-@media(prefers-reduced-motion:reduce){
-  #solucoes .catalog-group>summary::after{transition:none}
-}
+        /* Stagger helpers */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
 
-/* Cadentti — refined service catalog, scoped to section 03. */
-@font-face{font-family:"Cadentti Controls";src:url("fonts/font-0.woff2") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-#solucoes .catalog-groups{
-  gap:14px;font-family:"Cadentti Controls","DM Sans",system-ui,sans-serif;
-}
-#solucoes .catalog-group{
-  background:#151618;border:1px solid #ffffff20;border-radius:18px;
-  transition:border-color .22s ease;
-}
-#solucoes .catalog-group[open]{border-color:#ffffff36}
-#solucoes .catalog-group>summary{
-  min-height:92px;padding:20px 26px;gap:20px;
-  grid-template-columns:minmax(0,1fr) auto 26px;
-  border-radius:17px;
-}
-#solucoes .catalog-group[open]>summary{background:transparent;border-radius:17px 17px 0 0}
-#solucoes .catalog-group>summary:hover{background:#ffffff07}
-#solucoes .catalog-group>summary .catalog-summary{gap:6px}
-#solucoes .catalog-group>summary .catalog-title{
-  font-size:clamp(18px,1.6vw,23px);font-weight:600;letter-spacing:-.025em;line-height:1.3;color:#f5f7fa;
-}
-#solucoes .catalog-group>summary .catalog-desc{
-  font-size:14px;font-weight:400;line-height:1.6;color:#aeb4bf;
-}
-#solucoes .catalog-group>summary .catalog-count{
-  font-size:12px;font-weight:500;line-height:1.3;color:#b6bdc8;
-  padding:5px 10px;border:1px solid #ffffff19;border-radius:999px;background:#ffffff04;
-}
-#solucoes .catalog-group>summary::after{
-  width:26px;height:26px;display:grid;place-items:center;line-height:1;
-  font-size:20px;font-weight:400;color:#b9c2d2;
-}
-#solucoes .catalog-cards{
-  grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-  padding:0 24px 24px;align-items:stretch;
-}
-#solucoes .catalog-card{
-  display:grid;grid-template-rows:auto 1fr auto;justify-items:start;align-items:start;
-  gap:12px;padding:22px;min-width:0;min-height:188px;
-  background:#1b1d20;border:1px solid #ffffff14;border-radius:12px;
-  transition:background-color .22s ease,border-color .22s ease;
-}
-#solucoes .catalog-card:hover,#solucoes .catalog-card:focus-within{
-  background:#202329;border-color:#9ca3af50;
-}
-#solucoes .catalog-card h3{
-  font-family:inherit;font-size:18px;font-weight:600;line-height:1.35;
-  letter-spacing:-.025em;color:#f5f7fa;overflow-wrap:anywhere;
-}
-#solucoes .catalog-card p{
-  margin:0;font-size:14px;font-weight:400;line-height:1.65;color:#bdc2cb;overflow-wrap:anywhere;
-}
-#solucoes .catalog-cta{
-  justify-content:space-between;gap:12px;width:164px;max-width:100%;min-height:44px;
-  margin:6px 0 0;padding:9px 14px;border-radius:8px;
-  font-family:inherit;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:-.01em;
-  background:var(--blue);border-color:#ffffff24;
-}
-#solucoes .catalog-cta::before{
-  content:"";order:2;flex:none;width:7px;height:7px;
-  border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;
-  transform:rotate(45deg);opacity:.8;transition:translate .2s ease;
-}
-#solucoes .catalog-cta:hover::before{translate:2px 0}
-#solucoes .catalog-cta:hover{background:#294aa0;border-color:#91a8e1}
-#solucoes .catalog-footnote{
-  font-family:"Cadentti Controls","DM Sans",system-ui,sans-serif;font-size:14px;
-  font-weight:400;line-height:1.65;color:#aeb4bf;margin-top:22px;
-}
-@media(min-width:1100px){
-  #solucoes #servicos-presenca .catalog-cards,#solucoes #servicos-automacoes .catalog-cards{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
-}
-@media(max-width:760px){
-  #solucoes .catalog-group>summary{padding:17px 16px;gap:10px;min-height:80px;grid-template-columns:minmax(0,1fr) auto 22px}
-  #solucoes .catalog-group>summary .catalog-title{font-size:17px}
-  #solucoes .catalog-group>summary .catalog-desc{font-size:13px}
-  #solucoes .catalog-group>summary .catalog-count{font-size:11px;padding:4px 7px}
-  #solucoes .catalog-group>summary::after{width:22px;height:22px}
-  #solucoes .catalog-cards{grid-template-columns:minmax(0,1fr);padding:0 12px 12px;gap:10px}
-  #solucoes .catalog-card{padding:18px;min-height:0;gap:9px}
-  #solucoes .catalog-card h3{font-size:17px}
-}
-@media(max-width:360px){
-  #solucoes .catalog-group>summary{padding:15px 12px;gap:7px}
-  #solucoes .catalog-group>summary .catalog-count{padding-inline:4px;font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){
-  #solucoes .catalog-group,#solucoes .catalog-card,#solucoes .catalog-cta::before{transition:none!important}
-}
+        /* Form input refinement */
+        .system-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 0;
+            color: #ffffff;
+            transition: border-color 0.25s ease;
+        }
+        .system-input:focus {
+            outline: none;
+            border-bottom-color: #38bdf8;
+        }
+        .system-input::placeholder {
+            color: rgba(255, 255, 255, 0.32);
+        }
 
-/* cadentti-split-lines: masks scoped to the section introductions. */
-.cadentti-split-pending{visibility:hidden}
-.cadentti-line-mask{display:block;overflow:hidden;overflow:clip}
-.cadentti-split-line{display:block;will-change:transform}
-@media(prefers-reduced-motion:reduce){.cadentti-split-pending{visibility:visible}.cadentti-split-line{transform:none!important;will-change:auto}}
+        /* Header scroll state */
+        #site-header {
+            transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+        }
+        #site-header.scrolled {
+            background-color: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
 
-/* Cadentti — quieter calls to action and discreet video control. */
-#solucoes .catalog-cta{justify-content:center}
-#solucoes .catalog-cta::before{content:none}
-.hero .video-toggle,.hero .video-toggle:hover,.hero .video-toggle:active{
-  display:inline-grid;place-items:center;flex:none;margin-left:auto;
-  width:44px;height:44px;min-width:44px;padding:0;
-  background:transparent;border:0;box-shadow:none;border-radius:8px;
-  color:#f5f7fa;opacity:.82;transition:color .2s ease,opacity .2s ease;
-}
-.hero .video-toggle:hover,.hero .video-toggle:focus-visible{color:#b5c9ff;opacity:1}
-.hero .video-toggle[hidden]{display:none}
-.hero .video-toggle svg{width:23px;height:23px;display:block}
-.hero .video-toggle .video-pause-icon{display:none}
-.hero .video-toggle[aria-pressed="true"] .video-play-icon{display:none}
-.hero .video-toggle[aria-pressed="true"] .video-pause-icon{display:block}
-@media(prefers-reduced-motion:reduce){.hero .video-toggle{transition:none}}
-</style>
-<link rel="stylesheet" href="assets/service-examples.css?v=2">
+        /* Selection color */
+        ::selection {
+            background: #38bdf8;
+            color: #000000;
+        }
+    </style>
 </head>
-<body><a class="skip" href="#main">Pular para o conteúdo</a><header id="header"><div class="wrap nav"><a href="#inicio" class="brand" aria-label="Cadentti Labs — início"><img src="assets/marca-9416cfcb.svg" alt="Cadentti" width="194" height="62"><span>LABS</span></a><button class="menu cadentti-glow" aria-expanded="false" aria-controls="navlinks">Menu <span>+</span></button><nav id="navlinks" aria-label="Navegação principal"><a href="#sobre">Quem somos</a><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a class="nav-login" href="area-do-cliente/">Fazer login</a><a class="mobile-contact cadentti-glow" href="#contato">Contato</a></nav><a class="nav-cta cadentti-glow" href="#contato">Vamos conversar</a></div><div class="progress"></div></header>
-<main id="main"><section class="hero" id="inicio"><div class="hero-nebula" aria-hidden="true"><canvas></canvas></div><div class="hero-shade"></div><div class="wrap hero-content"><p class="eyebrow hero-in"><i></i> ESTÚDIO DE SOLUÇÕES WEB</p><h1 class="hero-title"><span data-split>Não siga tendências.</span><span class="silver" data-split>Crie possibilidades.</span></h1><p class="hero-desc hero-in">Tecnologia, estratégia e criatividade<br> para transformar o seu negócio.</p><div class="actions hero-in"><a class="btn primary cadentti-glow" href="#sobre">Conheça a Cadentti</a><a class="link" href="#solucoes">Explore nossas soluções</a></div></div><div class="wrap hero-bottom"><span>DESIGN / TECNOLOGIA / DESENVOLVIMENTO</span><button type="button" id="hero-motion-toggle" class="video-toggle" aria-label="Animação do fundo" title="Ativar animação do fundo" aria-pressed="false" hidden><svg class="video-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5a1 1 0 0 1 1.53-.85l10 6.5a1 1 0 0 1 0 1.7l-10 6.5A1 1 0 0 1 8 18.5z"/></svg><svg class="video-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg></button></div></section>
-<section class="section light" id="sobre"><div class="wrap"><div class="section-tag"><span>01 / QUEM SOMOS</span><span>CADENTTI LABS</span></div><div class="intro split-layout"><div><h2 data-split>Ideias têm poder.</h2><h2 class="accent" data-split>Tecnologia dá forma.</h2></div><div class="reveal"><p class="big-copy">Somos a Cadentti Labs, uma empresa de desenvolvimento de soluções web que aproxima estratégia, design e tecnologia para resolver desafios reais.</p><p>Construímos experiências digitais e ferramentas que fazem sentido para o negócio de cada cliente, da presença online à organização da operação.</p><a href="#solucoes" class="link dark-link">Conheça o que fazemos</a></div></div><div class="story" id="historia"><div class="story-copy reveal"><p class="eyebrow">02 / NOSSA HISTÓRIA</p><h3 data-split>Toda possibilidade começa com uma ideia.</h3><p class="draft">Aqui ficará a história da Cadentti: como surgiu, a motivação dos fundadores e os primeiros marcos da empresa.</p></div><div class="founders"><article class="founder reveal"><div class="portrait pending"><span>01</span><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="15" r="8"/><path d="M8 40v-3a16 16 0 0 1 32 0v3"/></svg><small>Foto a incluir</small></div><h4>Thales</h4><p>Cofundador</p><p class="draft">Definir cargo, sobrenome e breve biografia.</p></article><article class="founder reveal"><div class="portrait pending"><span>02</span><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="15" r="8"/><path d="M8 40v-3a16 16 0 0 1 32 0v3"/></svg><small>Foto a incluir</small></div><h4>Carlos Menin</h4><p>Cofundador</p><p class="draft">Definir cargo e breve biografia.</p></article></div></div></div></section>
-<section class="section navy" id="solucoes" aria-labelledby="solucoes-titulo">
-<div class="wrap">
-  <div class="service-examples-heading">
-    <span class="service-examples-label">Nossas soluções</span>
-    <h2 id="solucoes-titulo">Desenvolvemos possibilidades.</h2>
-    <p>Da primeira campanha ao lançamento de uma plataforma, veja como nossas soluções podem funcionar para o seu negócio.</p>
-    <p class="service-examples-instructions" id="service-examples-instructions" hidden>Segure e arraste as imagens para ver os exemplos.<span class="service-example-position"> Com o foco no carrossel, use as setas do teclado.</span></p>
-  </div>
-  <div class="service-examples-grid">
-    <article class="service-example-card">
-      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de landing pages" aria-describedby="service-examples-instructions" data-service-carousel>
-        <div class="service-example-track">
-          <figure class="service-example-slide" data-example="Lançamento de café">
-            <img src="assets/service-examples/landing-cafe.webp" alt="Landing page para lançar um café especial, com foto do produto e convite para conhecer a origem." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Estúdio de arquitetura" hidden>
-            <img src="assets/service-examples/landing-arquitetura.webp" alt="Landing page de um estúdio de arquitetura com fotos de uma residência e botão para agendar uma conversa." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Inscrição para evento" hidden>
-            <img src="assets/service-examples/landing-evento.webp" alt="Landing page de um evento criativo com palco iluminado e destaque para as inscrições." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Energia solar residencial" hidden data-crop-footer>
-            <img src="assets/service-examples/landing-solar.webp" alt="Landing page de energia solar com painéis no telhado de uma casa e convite para solicitar uma simulação." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Oficina de massas frescas" hidden data-crop-footer>
-            <img src="assets/service-examples/landing-oficina.webp" alt="Landing page de uma oficina de culinária com preparo de massa artesanal e opção para reservar uma vaga." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Visita a um coworking" hidden data-crop-footer>
-            <img src="assets/service-examples/landing-coworking.webp" alt="Landing page de um espaço compartilhado de trabalho com foto das instalações e botão para agendar uma visita." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <div class="service-example-controls" hidden>
-          <p class="service-example-caption">
-            <span data-example-caption>Lançamento de café</span>
-            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span><span></span><span></span></span>
-          </p>
-          <button class="service-example-playback" type="button" aria-label="Pausar rolagem automática" data-playing></button>
-          <span class="service-example-position" data-example-status aria-live="polite"></span>
-        </div>
-      </div>
-      <div class="service-example-copy">
-        <h3>Landing pages</h3>
-        <p>Páginas para lançar uma oferta, captar contatos ou receber inscrições.</p>
-      </div>
-    </article>
-    <article class="service-example-card">
-      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de lojas virtuais" aria-describedby="service-examples-instructions" data-service-carousel>
-        <div class="service-example-track">
-          <figure class="service-example-slide" data-example="Loja de moda">
-            <img src="assets/service-examples/loja-moda.webp" alt="Loja virtual de moda com uma coleção de peças de linho em uma vitrine de produtos." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Loja de decoração" hidden>
-            <img src="assets/service-examples/loja-decoracao.webp" alt="Loja virtual de decoração com luminária, vaso e banco de madeira no catálogo." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Loja de artigos esportivos" hidden>
-            <img src="assets/service-examples/loja-esportes.webp" alt="Loja virtual de artigos esportivos com tênis em destaque e uma vitrine de acessórios para corrida." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Loja de cuidados pessoais" hidden data-crop-footer>
-            <img src="assets/service-examples/loja-beleza.webp" alt="Loja virtual de cuidados pessoais com vitrine para sabonete facial, sérum e creme." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Loja de produtos para pets" hidden data-crop-footer>
-            <img src="assets/service-examples/loja-pets.webp" alt="Loja virtual para pets com cachorro em destaque e vitrine de peitoral, tigela e brinquedo." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Loja de papelaria" hidden data-crop-footer>
-            <img src="assets/service-examples/loja-papelaria.webp" alt="Loja virtual de papelaria com cadernos, planner e conjunto de canetas na vitrine." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <div class="service-example-controls" hidden>
-          <p class="service-example-caption">
-            <span data-example-caption>Loja de moda</span>
-            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span><span></span><span></span></span>
-          </p>
-          <button class="service-example-playback" type="button" aria-label="Pausar rolagem automática" data-playing></button>
-          <span class="service-example-position" data-example-status aria-live="polite"></span>
-        </div>
-      </div>
-      <div class="service-example-copy">
-        <h3>Sites de e-commerce</h3>
-        <p>Lojas virtuais com catálogo, carrinho e pagamento online.</p>
-      </div>
-    </article>
-    <article class="service-example-card">
-      <div class="service-example-carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de SaaS e aplicativos web" aria-describedby="service-examples-instructions" data-service-carousel>
-        <div class="service-example-track">
-          <figure class="service-example-slide" data-example="Gestão de projetos">
-            <img src="assets/service-examples/saas-projetos.webp" alt="Aplicativo de gestão de projetos com um quadro Kanban de tarefas em colunas." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Gestão financeira" hidden>
-            <img src="assets/service-examples/saas-financas.webp" alt="Painel financeiro com indicadores em reais e um gráfico de evolução." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Agendamento online" hidden>
-            <img src="assets/service-examples/saas-agenda.webp" alt="Aplicativo de agendamento com calendário semanal e horários reservados." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Gestão de estoque" hidden data-crop-footer>
-            <img src="assets/service-examples/saas-estoque.webp" alt="Aplicativo de gestão de estoque com lista de produtos, saldos e situação de cada item." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="CRM comercial" hidden data-crop-footer>
-            <img src="assets/service-examples/saas-crm.webp" alt="Painel comercial com gráfico das etapas do funil de vendas e lista de oportunidades." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-          <figure class="service-example-slide" data-example="Portal do cliente" hidden data-crop-footer>
-            <img src="assets/service-examples/saas-portal.webp" alt="Portal do cliente com linha do tempo do projeto, atualizações e lista de documentos." width="768" height="832" draggable="false" loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <div class="service-example-controls" hidden>
-          <p class="service-example-caption">
-            <span data-example-caption>Gestão de projetos</span>
-            <span class="service-example-dots" aria-hidden="true"><span data-current></span><span></span><span></span><span></span><span></span><span></span></span>
-          </p>
-          <button class="service-example-playback" type="button" aria-label="Pausar rolagem automática" data-playing></button>
-          <span class="service-example-position" data-example-status aria-live="polite"></span>
-        </div>
-      </div>
-      <div class="service-example-copy">
-        <h3>SaaS e aplicativos web</h3>
-        <p>Plataformas e sistemas sob medida para organizar as rotinas do seu negócio.</p>
-      </div>
-    </article>
-  </div>
-  <p class="service-examples-note">Exemplos conceituais de design e interface.</p>
-  <div class="service-examples-catalog-heading">
-    <h3 id="catalogo-titulo">Catálogo de serviços</h3>
-    <p>Abra uma categoria para comparar as opções e pedir um orçamento.</p>
-  </div>
-<div class="catalog-groups" role="group" aria-labelledby="catalogo-titulo"><details class="catalog-group" id="servicos-presenca"><summary><span class="catalog-summary"><span class="catalog-title">Sites e presença digital</span><span class="catalog-desc">Apresente sua marca, publique conteúdo ou mostre seus trabalhos na internet.</span></span><span class="catalog-count">6 serviços</span></summary><div class="catalog-cards"><article class="catalog-card"><h3>Landing page</h3><p>Uma página focada em uma oferta, campanha ou captação de contatos.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Landing page" aria-label="Pedir orçamento: Landing page">Pedir orçamento</a></article><article class="catalog-card"><h3>Site institucional</h3><p>Páginas para apresentar a empresa, os serviços, os trabalhos e os canais de contato.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Site institucional" aria-label="Pedir orçamento: Site institucional">Pedir orçamento</a></article><article class="catalog-card"><h3>Portfólio</h3><p>Galeria de trabalhos com páginas de projeto e contato.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Portfólio" aria-label="Pedir orçamento: Portfólio">Pedir orçamento</a></article><article class="catalog-card"><h3>Blog</h3><p>Artigos organizados por categoria, com painel para publicar e editar.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Blog" aria-label="Pedir orçamento: Blog">Pedir orçamento</a></article><article class="catalog-card"><h3>Portal de conteúdo</h3><p>Publicações em seções editoriais, com busca e gestão de conteúdo.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Portal de conteúdo" aria-label="Pedir orçamento: Portal de conteúdo">Pedir orçamento</a></article><article class="catalog-card"><h3>Catálogo digital</h3><p>Vitrine com detalhes de cada produto e um canal para pedir informações, sem compra online.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Catálogo digital" aria-label="Pedir orçamento: Catálogo digital">Pedir orçamento</a></article></div></details>
-<details class="catalog-group" id="servicos-comercio"><summary><span class="catalog-summary"><span class="catalog-title">Comércio eletrônico</span><span class="catalog-desc">Venda pela internet com vitrine, carrinho e pagamento online.</span></span><span class="catalog-count">2 serviços</span></summary><div class="catalog-cards"><article class="catalog-card"><h3>Loja virtual</h3><p>Vitrine, carrinho, pagamento e painel de pedidos para vender produtos online.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Loja virtual" aria-label="Pedir orçamento: Loja virtual">Pedir orçamento</a></article><article class="catalog-card"><h3>Venda de produtos digitais</h3><p>Compra avulsa e acesso aos arquivos adquiridos, sem incluir plataforma de cursos.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Venda de produtos digitais" aria-label="Pedir orçamento: Venda de produtos digitais">Pedir orçamento</a></article></div></details>
-<details class="catalog-group" id="servicos-sistemas"><summary><span class="catalog-summary"><span class="catalog-title">Sistemas web sob medida</span><span class="catalog-desc">Organize uma operação ou lance um serviço digital com as funções de que precisa.</span></span><span class="catalog-count">5 serviços</span></summary><div class="catalog-cards"><article class="catalog-card"><h3>CRM comercial</h3><p>Acompanhe contatos, oportunidades e histórico em um funil comercial.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="CRM comercial" aria-label="Pedir orçamento: CRM comercial">Pedir orçamento</a></article><article class="catalog-card"><h3>Sistema de gestão</h3><p>Organize cadastros, consultas e rotinas da sua operação em um único sistema.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Sistema de gestão" aria-label="Pedir orçamento: Sistema de gestão">Pedir orçamento</a></article><article class="catalog-card"><h3>Sistema de agendamento</h3><p>Consulte a disponibilidade e faça ou cancele reservas online. A inclusão de pagamentos é avaliada à parte.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Sistema de agendamento" aria-label="Pedir orçamento: Sistema de agendamento">Pedir orçamento</a></article><article class="catalog-card"><h3>Portal do cliente</h3><p>Área autenticada para cada cliente consultar os próprios registros.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Portal do cliente" aria-label="Pedir orçamento: Portal do cliente">Pedir orçamento</a></article><article class="catalog-card"><h3>Plataforma SaaS</h3><p>Primeira versão de uma plataforma, com fluxos, permissões e separação de dados definidos no projeto.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Plataforma SaaS" aria-label="Pedir orçamento: Plataforma SaaS">Pedir orçamento</a></article></div></details>
-<details class="catalog-group" id="servicos-automacoes"><summary><span class="catalog-summary"><span class="catalog-title">Automações e integrações</span><span class="catalog-desc">Conecte ferramentas, reduza trabalho manual ou acompanhe indicadores.</span></span><span class="catalog-count">3 serviços</span></summary><div class="catalog-cards"><article class="catalog-card"><h3>Automação de processo</h3><p>Automatize uma rotina e tenha um registro das execuções e falhas.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Automação de processo" aria-label="Pedir orçamento: Automação de processo">Pedir orçamento</a></article><article class="catalog-card"><h3>Integração entre sistemas</h3><p>Transfira dados entre duas ferramentas compatíveis por meio de uma API.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Integração entre sistemas" aria-label="Pedir orçamento: Integração entre sistemas">Pedir orçamento</a></article><article class="catalog-card"><h3>Painel de indicadores</h3><p>Acompanhe indicadores em um painel com filtros a partir de uma fonte de dados organizada.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Painel de indicadores" aria-label="Pedir orçamento: Painel de indicadores">Pedir orçamento</a></article></div></details>
-<details class="catalog-group" id="servicos-design"><summary><span class="catalog-summary"><span class="catalog-title">Design de produtos digitais</span><span class="catalog-desc">Valide a navegação e as telas antes de investir no desenvolvimento.</span></span><span class="catalog-count">2 serviços</span></summary><div class="catalog-cards"><article class="catalog-card"><h3>Protótipo de interface</h3><p>Mapa de um fluxo e telas navegáveis para validar a ideia, sem programação.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Protótipo de interface" aria-label="Pedir orçamento: Protótipo de interface">Pedir orçamento</a></article><article class="catalog-card"><h3>Revisão de UX/UI</h3><p>Análise de um fluxo existente e proposta de melhorias nas telas, sem implementação.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Revisão de UX/UI" aria-label="Pedir orçamento: Revisão de UX/UI">Pedir orçamento</a></article></div></details>
-<details class="catalog-group" id="servicos-continuidade"><summary><span class="catalog-summary"><span class="catalog-title">Manutenção e modernização</span><span class="catalog-desc">Cuide do que já está funcionando ou atualize um sistema em etapas.</span></span><span class="catalog-count">2 serviços</span></summary><div class="catalog-cards"><article class="catalog-card"><h3>Manutenção mensal</h3><p>Pequenas atualizações de conteúdo e verificação do funcionamento de um site.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Manutenção mensal" aria-label="Pedir orçamento: Manutenção mensal">Pedir orçamento</a></article><article class="catalog-card"><h3>Modernização de sistema</h3><p>Diagnóstico e execução de uma etapa de melhoria ou migração definida na proposta.</p><a class="catalog-cta cadentti-glow" href="#contato" data-service="Modernização de sistema" aria-label="Pedir orçamento: Modernização de sistema">Pedir orçamento</a></article></div></details></div><p class="catalog-footnote">Cada serviço tem um ponto de partida. Antes de contratar, definimos com você o que entra na entrega, os adicionais e o prazo.</p></div></section>
-<section class="section light" id="necessidades"><div class="wrap"><div class="section-tag"><span>04 / SEU NEGÓCIO</span><span>ENCONTRE SUA SOLUÇÃO</span></div><div class="split-layout"><div><h2 data-split>Qual é o seu próximo desafio?</h2><p>Não precisa chegar com uma solução técnica pronta. Conte o que gostaria de melhorar.</p></div><div class="choice-list reveal"><button class="cadentti-glow" type="button" data-choice="0" aria-pressed="true">Quero apresentar meu negócio ou publicar conteúdo.<span aria-hidden="true">↗</span></button><button class="cadentti-glow" type="button" data-choice="1" aria-pressed="false">Quero vender produtos pela internet.<span aria-hidden="true">↗</span></button><button class="cadentti-glow" type="button" data-choice="2" aria-pressed="false">Preciso organizar uma operação ou lançar uma plataforma.<span aria-hidden="true">↗</span></button><button class="cadentti-glow" type="button" data-choice="3" aria-pressed="false">Quero automatizar tarefas ou acompanhar indicadores.<span aria-hidden="true">↗</span></button><button class="cadentti-glow" type="button" data-choice="4" aria-pressed="false">Quero desenhar ou melhorar a experiência de um produto.<span aria-hidden="true">↗</span></button><button class="cadentti-glow" type="button" data-choice="5" aria-pressed="false">Já tenho um site ou sistema e quero evoluí-lo.<span aria-hidden="true">↗</span></button><div class="choice-result" aria-live="polite"><small>SOLUÇÃO INDICADA</small><h3 id="choice-title">Sites e presença digital</h3><p id="choice-text">Apresente sua marca, publique conteúdo ou mostre seus trabalhos na internet.</p><a id="choice-link" href="#servicos-presenca" class="link dark-link">Ver serviços da categoria</a></div></div></div></section>
-<section class="section ink" id="projetos"><div class="wrap"><div class="section-tag"><span>05 / PORTFÓLIO</span><span>PRODUTOS E PROJETOS</span></div><div class="section-head"><h2 data-split>Ideias que<br> ganharam forma.</h2><p class="reveal">Conheça um dos projetos próprios em desenvolvimento na Cadentti Labs.</p></div><article class="project reveal"><div class="ritmo-visual ritmo-device-visual"><img src="assets/ritmo-project-showcase.webp" alt="Composição ilustrativa do projeto Ritmo em notebook e celular" loading="lazy" decoding="async"><small>Composição demonstrativa — não é uma captura do produto.</small></div><div class="project-copy"><p class="eyebrow">PROJETO PRÓPRIO · EM DESENVOLVIMENTO</p><h3>Ritmo</h3><p class="big-copy">Planejamento, registro e evolução dos treinos em um só lugar.</p><p>Uma plataforma web para reunir treinos, registro de séries e histórico de forma organizada.</p><a class="btn outline cadentti-glow" href="projetos/ritmo/" target="_blank" rel="noopener">Conhecer o projeto</a><p class="draft">Substituir a composição demonstrativa pelas capturas oficiais, descrição final e demonstração do Ritmo.</p></div></article><div class="next-project pending reveal"><div><span>+</span><h3>Próximo projeto</h3><p>Aqui será publicado o próximo estudo de caso aprovado, com imagens, desafio e solução.</p></div><small>CONTEÚDO A DEFINIR</small></div></div></section>
-<section class="section light" id="processo"><div class="wrap"><div class="section-tag"><span>06 / METODOLOGIA</span><span>COMO TRABALHAMOS</span></div><div class="split-layout"><div><h2 data-split>Do primeiro contato à entrega.</h2><p>Clareza em cada etapa, do primeiro contato à entrega.</p><div class="method-symbol reveal"><img src="assets/marca-0f582c96.svg" alt="Cadentti"></div></div><div class="steps reveal"><details open><summary><span>01</span>Descoberta <i>+</i></summary><p>Entendemos o negócio, o problema e os objetivos.</p></details><details><summary><span>02</span>Planejamento <i>+</i></summary><p>Definimos escopo, estratégia, investimento e prazo.</p></details><details><summary><span>03</span>Validação da solução <i>+</i></summary><p>Quando o projeto pede, validamos as telas, o fluxo ou o plano técnico antes de executar.</p></details><details><summary><span>04</span>Execução <i>+</i></summary><p>Trabalhamos nas entregas combinadas. Se surgir um pedido novo, alinhamos o impacto no prazo e no orçamento antes de incluir.</p></details><details><summary><span>05</span>Testes e validação <i>+</i></summary><p>Avaliamos o funcionamento e revisamos a solução.</p></details><details><summary><span>06</span>Entrega e orientação <i>+</i></summary><p>Entregamos o que foi aprovado, orientamos o uso e combinamos a continuidade quando necessário.</p></details></div></div></div></section>
-<section class="section navy" id="diferenciais"><div class="wrap"><div class="section-tag"><span>07 / NOSSA PROPOSTA</span><span>POR QUE ESCOLHER A CADENTTI?</span></div><h2 data-split>Mais do que código.</h2><div class="values"><article class="reveal"><small>01</small><h3>Personalização</h3><p>O projeto parte da necessidade do negócio.</p></article><article class="reveal"><small>02</small><h3>Comunicação direta</h3><p>Proximidade e clareza durante o desenvolvimento.</p></article><article class="reveal"><small>03</small><h3>Estratégia</h3><p>Tecnologia direcionada a um objetivo.</p></article><article class="reveal"><small>04</small><h3>Evolução</h3><p>Soluções pensadas para acompanhar novas necessidades.</p></article></div><p class="draft">Aqui poderão entrar depoimentos reais de clientes, resultados comprovados e diferenciais validados.</p></div></section>
-<section class="section light" id="faq"><div class="wrap"><div class="section-tag"><span>08 / PERGUNTAS FREQUENTES</span><span>TRANSPARÊNCIA</span></div><div class="split-layout"><div><h2 data-split>Antes de começarmos.</h2><p>Respostas para as dúvidas mais comuns.</p><p class="draft">Validar respostas, política comercial e condições de suporte.</p></div><div class="steps faq reveal"><details><summary>Quanto custa desenvolver um projeto?<i>+</i></summary><p>O investimento depende do escopo, das funcionalidades e da complexidade do projeto.</p></details><details><summary>Qual é o prazo de desenvolvimento?<i>+</i></summary><p>O prazo é definido na proposta, após o levantamento das necessidades.</p></details><details><summary>Preciso entender de tecnologia?<i>+</i></summary><p>Não. Nosso trabalho começa pela compreensão do seu problema.</p></details><details><summary>Vocês oferecem suporte após a entrega?<i>+</i></summary><p>O suporte e a manutenção podem ser definidos conforme o escopo contratado.</p></details><details><summary>Vocês desenvolvem aplicativos?<i>+</i></summary><p>Nosso foco atual é o desenvolvimento de soluções web acessadas pelo navegador.</p></details></div></div></div></section>
-<section class="section contact" id="contato"><div class="wrap"><div class="section-tag"><span>09 / CONTATO</span><span>VAMOS CRIAR ALGO JUNTOS</span></div><div class="split-layout"><div><h2 data-split>Sua próxima possibilidade começa aqui.</h2><p class="big-copy">Conte sua ideia. Vamos encontrar o caminho para transformá-la em realidade.</p><p class="contact-alternative">Prefere e-mail? <a href="mailto:contato.cadenttilabs@gmail.com">contato.cadenttilabs@gmail.com</a></p></div><form id="contact-form" class="contact-form reveal" aria-describedby="whatsapp-note" hidden><label for="name">Seu nome</label><input id="name" name="name" placeholder="Nome" required><label for="service">Sobre o que deseja conversar?</label><select id="service" name="service"><option value="">Selecione um serviço</option><optgroup label="Sites e presença digital"><option value="Landing page">Landing page</option><option value="Site institucional">Site institucional</option><option value="Portfólio">Portfólio</option><option value="Blog">Blog</option><option value="Portal de conteúdo">Portal de conteúdo</option><option value="Catálogo digital">Catálogo digital</option></optgroup><optgroup label="Comércio eletrônico"><option value="Loja virtual">Loja virtual</option><option value="Venda de produtos digitais">Venda de produtos digitais</option></optgroup><optgroup label="Sistemas web sob medida"><option value="CRM comercial">CRM comercial</option><option value="Sistema de gestão">Sistema de gestão</option><option value="Sistema de agendamento">Sistema de agendamento</option><option value="Portal do cliente">Portal do cliente</option><option value="Plataforma SaaS">Plataforma SaaS</option></optgroup><optgroup label="Automações e integrações"><option value="Automação de processo">Automação de processo</option><option value="Integração entre sistemas">Integração entre sistemas</option><option value="Painel de indicadores">Painel de indicadores</option></optgroup><optgroup label="Design de produtos digitais"><option value="Protótipo de interface">Protótipo de interface</option><option value="Revisão de UX/UI">Revisão de UX/UI</option></optgroup><optgroup label="Manutenção e modernização"><option value="Manutenção mensal">Manutenção mensal</option><option value="Modernização de sistema">Modernização de sistema</option></optgroup><option value="Outro assunto">Outro assunto</option></select><label for="message">Conte um pouco sobre o projeto</label><textarea id="message" name="message" rows="4" placeholder="O que você gostaria de desenvolver?" required></textarea><div class="whatsapp-actions"><button class="btn primary cadentti-glow" type="submit">Continuar no WhatsApp</button><button type="button" id="copy" class="btn outline cadentti-glow">Copiar mensagem</button></div><p class="form-note" id="whatsapp-note">A mensagem será aberta no WhatsApp, onde você poderá revisá-la e enviá-la.</p><div id="draft-output" hidden><label for="prepared">Mensagem preparada</label><textarea id="prepared" rows="5" readonly></textarea></div><p id="form-status" role="status"></p></form></div></div></section>
-</main><footer><div class="wrap"><div class="footer-main"><a href="#inicio" class="brand"><img src="assets/marca-9416cfcb.svg" alt="Cadentti"><span>LABS</span></a><p>Não siga tendências. Crie possibilidades.</p><a href="#inicio" class="link">Voltar ao topo</a></div><div class="footer-end"><span>© 2026 CADENTTI LABS</span><span class="draft">Definir dados legais e política de privacidade.</span><span>SITES / SISTEMAS / AUTOMAÇÕES</span></div></div></footer><noscript><p class="no-js">Ative o JavaScript para usar as interações. Os textos e a navegação permanecem disponíveis.</p></noscript><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script>document.addEventListener("DOMContentLoaded",()=>{(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],media=matchMedia('(prefers-reduced-motion: reduce)');const nav=$('#navlinks'),menu=$('.menu');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});function scrollState(){const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.width=(max?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';$('#header').classList.toggle('scrolled',scrollY>35);let active='';for(const a of $$('#navlinks a[href^="#"]')){const target=$(a.hash);if(target&&target.getBoundingClientRect().top<innerHeight*.45)active=a.hash}$$('#navlinks a[href^="#"]').forEach(a=>a.classList.toggle('active',a.hash===active))}let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{scrollState();ticking=false})}},{passive:true});scrollState();const choices=[["presenca","Sites e presença digital","Apresente sua marca, publique conteúdo ou mostre seus trabalhos na internet."],["comercio","Comércio eletrônico","Venda pela internet com vitrine, carrinho e pagamento online."],["sistemas","Sistemas web sob medida","Organize uma operação ou lance um serviço digital com as funções de que precisa."],["automacoes","Automações e integrações","Conecte ferramentas, reduza trabalho manual ou acompanhe indicadores."],["design","Design de produtos digitais","Valide a navegação e as telas antes de investir no desenvolvimento."],["continuidade","Manutenção e modernização","Cuide do que já está funcionando ou atualize um sistema em etapas."]];const choiceLink=$('#choice-link');$$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{const c=choices[+b.dataset.choice];if(!c)return;$$('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#choice-title').textContent=c[1];$('#choice-text').textContent=c[2];choiceLink.setAttribute('href','#servicos-'+c[0])}));choiceLink.addEventListener('click',()=>{const g=document.getElementById(choiceLink.hash.slice(1));if(g&&g.dispatchEvent(new Event('cadentti-catalog-open',{cancelable:true})))g.open=true});$$('[data-service]').forEach(a=>a.addEventListener('click',()=>{$('#service').value=a.dataset.service}));const form=$('#contact-form');
-const draftMessage=()=>{
-  const name=$('#name').value.trim();
-  const project=$('#message').value.trim();
-  $('#name').setCustomValidity(name?'':'Informe seu nome.');
-  $('#message').setCustomValidity(project?'':'Conte um pouco sobre o projeto.');
-  if(!form.reportValidity())return null;
-  return ['Olá, sou '+name+'. Gostaria de conversar com a Cadentti Labs.','Solução: '+($('#service').value||'A definir'),'Projeto: '+project].join('\n');
-};
-[$('#name'),$('#message')].forEach(field=>field.addEventListener('input',()=>field.setCustomValidity('')));
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const message=draftMessage();
-  if(message===null)return;
-  $('#form-status').textContent='Abrindo o WhatsApp. Revise e envie a mensagem por lá.';
-  window.location.assign('https://wa.me/5517991665136?text='+encodeURIComponent(message));
-});
-$('#copy').addEventListener('click',async()=>{
-  const message=draftMessage();
-  if(message===null)return;
-  try{
-    await navigator.clipboard.writeText(message);
-    $('#draft-output').hidden=true;
-    $('#form-status').textContent='Mensagem copiada.';
-  }catch{
-    const prepared=$('#prepared');
-    prepared.value=message;
-    $('#draft-output').hidden=false;
-    prepared.focus();
-    prepared.select();
-    $('#form-status').textContent='Selecione e copie a mensagem.';
-  }
-});form.hidden=false;$$('details').forEach(d=>d.addEventListener('toggle',()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()}));
-// Split text while preserving a readable accessible label and natural word wrapping.
-function split(el){const nodes=[...el.childNodes],original=nodes.map(node=>node.nodeName==='BR'?' ':node.textContent).join('').replace(/\s+/g,' ').trim();el.setAttribute('aria-label',original);el.replaceChildren();for(const n of nodes){if(n.nodeName==='BR'){el.append(document.createElement('br'));continue}const parts=(n.textContent||'').split(/(\s+)/);for(const part of parts){if(!part)continue;if(/^\s+$/.test(part)){el.append(document.createTextNode(part));continue}const w=document.createElement('span');w.className='word';w.setAttribute('aria-hidden','true');for(const c of Array.from(part)){const ch=document.createElement('span');ch.className='char';ch.textContent=c;w.append(ch)}el.append(w)}}return [...el.querySelectorAll('.char')]}
+<body class="font-sans bg-black text-white selection:bg-sky-400 selection:text-black">
 
-if(media.matches){document.documentElement.dataset.motion='reduced';return}
-const headings=$$('[data-split]');headings.forEach(split);
-const useGsap=!!(window.gsap&&window.ScrollTrigger);
-const useSplit=useGsap&&!!window.SplitText;
-document.documentElement.dataset.motion=useSplit?'gsap-split-lines':useGsap?'gsap':'fallback';
-if(useGsap){gsap.registerPlugin(ScrollTrigger);if(useSplit)gsap.registerPlugin(SplitText)}
-// Preserve the character reveal; coordinate the section descriptions with it.
-const specs=[
-  ['#sobre .intro',['h2[data-split]'],[':scope > .reveal > p']],
-  ['#historia .story-copy',['h3[data-split]'],[':scope > p.draft']],
-  ['#solucoes .section-head',['h2[data-split]'],[':scope > p']],
-  ['#necessidades .split-layout',['h2[data-split]'],[':scope > div:first-child > p']],
-  ['#projetos .section-head',['h2[data-split]'],[':scope > p']],
-  ['#processo .split-layout',['h2[data-split]'],[':scope > div:first-child > p']],
-  ['#faq .split-layout',['h2[data-split]'],[':scope > div:first-child > p:not(.draft)']],
-  ['#contato .split-layout',['h2[data-split]'],[':scope > div:first-child > p.big-copy']]
-];
-const groups=specs.map(([root,hs,ps])=>{
-  const el=$(root);if(!el)return null;
-  return {el,heads:hs.flatMap(s=>[...el.querySelectorAll(s)]),paras:ps.flatMap(s=>[...el.querySelectorAll(s)])};
-}).filter(g=>g&&g.heads.length&&g.paras.length);
-const groupedHeads=new Set(groups.flatMap(g=>g.heads));
-const groupedParas=new Set(groups.flatMap(g=>g.paras));
-const skipReveal=new Set([...groupedParas,...groups.filter(g=>g.el.matches('.story-copy')).map(g=>g.el)]);
-groups.forEach(g=>g.paras.forEach(p=>{const parent=p.parentElement;if(parent?.matches('.reveal')&&parent.contains(p))skipReveal.add(parent)}));
-const ease='cubic-bezier(.25,1,.5,1)';
-const variants={subtext:{duration:.55,stagger:.035,ease:'power3.out'},text:{duration:.42,stagger:.025,ease:'power2.out'}};
-const canAnimate=typeof Element.prototype.animate==='function';
-const pending=new Set(),running=new Set();
-let disabled=false;
-function watch(el,fn,margin='0px 0px -10% 0px'){
-  if(!('IntersectionObserver' in window)){fn();return}
-  const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting||e.boundingClientRect.bottom<=0)){io.disconnect();if(!disabled)fn()}},{rootMargin:margin,threshold:0});
-  io.observe(el);
-}
-function title(h,delay=0,compact=false){
-  const chars=[...h.querySelectorAll('.char')];
-  if(!chars.length)return Promise.resolve();
-  const stagger=compact?Math.min(.012,.16/Math.max(1,chars.length-1)):.023;
-  if(useGsap)return new Promise(resolve=>{gsap.fromTo(chars,{y:24,opacity:0},{y:0,opacity:1,duration:compact?.42:.85,ease:'power3.out',stagger,delay,clearProps:'transform,opacity',onComplete:resolve,onInterrupt:resolve})});
-  if(!canAnimate){chars.forEach(ch=>ch.style.removeProperty('opacity'));return Promise.resolve()}
-  chars.forEach(ch=>ch.style.removeProperty('opacity'));
-  const animations=chars.map((ch,i)=>ch.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:compact?420:680,delay:delay*1000+i*(compact?stagger*1000:22),easing:ease,fill:'backwards'}));
-  return Promise.allSettled(animations.map(x=>x.finished));
-}
-// Fallback measures actual rendered lines of plain text; the source paragraph is restored after the reveal.
-function nativeLines(p,variant){
-  if(!canAnimate)return;
-  const raw=p.textContent, node=p.firstChild;
-  if(!node||node.nodeType!==3||p.childNodes.length!==1||!raw.trim())return;
-  const range=document.createRange(),lines=[];
-  let previous=null;
-  for(const match of raw.matchAll(/\S+/g)){
-    range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
-    const rect=range.getBoundingClientRect();
-    if(!previous||Math.abs(rect.top-previous.top)>2){previous={top:rect.top,words:[]};lines.push(previous)}
-    previous.words.push(match[0]);
-  }
-  if(!lines.length)return;
-  const oldLabel=p.getAttribute('aria-label');
-  p.setAttribute('aria-label',raw.trim());
-  const frag=document.createDocumentFragment(),inner=[];
-  lines.forEach(line=>{
-    const mask=document.createElement('span'),text=document.createElement('span');
-    mask.className='cadentti-line-mask';text.className='cadentti-split-line';
-    mask.setAttribute('aria-hidden','true');text.textContent=line.words.join(' ');
-    if(inner.length)frag.append(document.createTextNode(' '));
-    mask.append(text);frag.append(mask);inner.push(text);
-  });
-  p.replaceChildren(frag);
-  let clean=false;
-  const animations=inner.map((line,i)=>line.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:variant.duration*1000,delay:i*variant.stagger*1000,easing:variant.ease==='power3.out'?ease:'cubic-bezier(.33,1,.68,1)',fill:'both'}));
-  const cleanup=()=>{if(clean)return;clean=true;animations.forEach(a=>a.cancel());p.textContent=raw;if(oldLabel===null)p.removeAttribute('aria-label');else p.setAttribute('aria-label',oldLabel);running.delete(cleanup)};
-  running.add(cleanup);Promise.allSettled(animations.map(a=>a.finished)).then(cleanup);
-}
-function paragraph(p,variant){
-  pending.delete(p);p.classList.remove('cadentti-split-pending');
-  if(disabled||media.matches)return;
-  if(useSplit){
-    let instance=null,tween=null,clean=false;
-    const cleanup=()=>{if(clean)return;clean=true;running.delete(cleanup);tween?.kill();instance?.revert()};
-    try{
-      instance=new SplitText(p,{type:'lines',mask:'lines',linesClass:'cadentti-split-line',aria:'auto'});
-      // Keep a word separator in the DOM even while the lines are independently masked.
-      const lineMasks=instance.masks?.length?instance.masks:instance.lines;
-      lineMasks.slice(1).forEach(line=>line.before(document.createTextNode(' ')));
-      running.add(cleanup);
-      tween=gsap.fromTo(instance.lines,{yPercent:100},{yPercent:0,...variant,onComplete:cleanup});
-      return;
-    }catch(err){cleanup()}
-  }
-  nativeLines(p,variant);
-}
-function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-function inView(el){return new Promise(resolve=>watch(el,resolve,'0px 0px 48px 0px'))}
-const ready=document.fonts?.ready||Promise.resolve();
-ready.then(()=>{
-  if(disabled||media.matches)return;
-  groups.forEach(g=>{
-    g.heads.forEach(h=>h.querySelectorAll('.char').forEach(ch=>ch.style.opacity='0'));
-    g.paras.forEach(p=>{p.classList.add('cadentti-split-pending');pending.add(p)});
-    // Observe the text independently on mobile, so a paragraph below the fold does not animate offscreen.
-    const visible=g.paras.map(p=>inView(p));
-    watch(g.heads[0],async()=>{
-      await Promise.all(g.heads.map((h,i)=>title(h,i*.06,true)));
-      if(disabled)return;
-      g.paras.forEach(async(p,i)=>{
-        await Promise.all([visible[i],wait(i*100)]);
-        if(disabled)return;
-        paragraph(p,i===0?variants.subtext:variants.text);
-      });
-    },'0px 0px 48px 0px');
-  });
-});
-headings.filter(h=>!groupedHeads.has(h)).forEach((h,i)=>{
-  if(h.closest('.hero'))title(h,.2+i*.32);
-  else watch(h,()=>title(h),'0px 0px -12% 0px');
-});
-const otherReveals=$$('.reveal').filter(el=>!skipReveal.has(el));
-if(useGsap){
-  gsap.fromTo('.hero-in',{y:15,opacity:0},{y:0,opacity:1,duration:.7,delay:.9,stagger:.11,clearProps:'transform,opacity'});
-  otherReveals.forEach(el=>gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.75,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
-  ready.then(()=>ScrollTrigger.refresh());
-}else if(canAnimate){
-  otherReveals.forEach(el=>watch(el,()=>el.animate([{opacity:.2,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,easing:'ease-out'})));
-}
-media.addEventListener('change',()=>{
-  if(!media.matches)return;disabled=true;
-  pending.forEach(p=>p.classList.remove('cadentti-split-pending'));pending.clear();
-  headings.forEach(h=>h.querySelectorAll('.char').forEach(ch=>ch.style.removeProperty('opacity')));
-  [...running].forEach(cleanup=>cleanup());
-  if(useGsap){gsap.killTweensOf(headings.flatMap(h=>[...h.querySelectorAll('.char')]));gsap.set(headings.flatMap(h=>[...h.querySelectorAll('.char')]),{clearProps:'transform,opacity'})}
-});
+    <!-- Minimalist Fixed Header -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#topo" class="text-[11px] md:text-xs font-semibold tracking-[0.22em] uppercase text-white hover:opacity-80 transition-opacity">
+                CADENTTI LABS
+            </a>
 
-})();
-});</script>
-<script>
-(()=> {
-  'use strict';
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const buttons=document.querySelectorAll('.cadentti-glow');
-  const reset=el=>{el.removeAttribute('data-glow-active');el.style.removeProperty('--glow-x');el.style.removeProperty('--glow-y');};
-  function track(el,event){
-    if(reduced.matches||event.pointerType==='touch')return;
-    const rect=el.getBoundingClientRect();
-    if(!rect.width||!rect.height)return;
-    el.style.setProperty('--glow-x',(event.clientX-rect.left+2)+'px');
-    el.style.setProperty('--glow-y',(event.clientY-rect.top+2)+'px');
-    el.setAttribute('data-glow-active','');
-  }
-  buttons.forEach(el=>{
-    el.addEventListener('pointerenter',event=>track(el,event));
-    el.addEventListener('pointermove',event=>track(el,event),{passive:true});
-    el.addEventListener('pointerleave',()=>reset(el));
-    el.addEventListener('pointercancel',()=>reset(el));
-  });
-  reduced.addEventListener('change',()=>buttons.forEach(reset));
-})();
-</script>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-10 text-[13px] text-neutral-400 font-normal">
+                <a href="#solucoes" class="hover:text-white transition-colors">Soluções</a>
+                <a href="#padrao" class="hover:text-white transition-colors">Padrão</a>
+                <a href="#processo" class="hover:text-white transition-colors">Processo</a>
+            </nav>
 
-<script defer src="assets/hero-nebula.js?v=3"></script>
-<script>
-(()=>{
-  'use strict';
-  const groups=[...document.querySelectorAll('#solucoes .catalog-group')];
-  if(!groups.length||typeof Element.prototype.animate!=='function')return;
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const states=new Map();
-  const easing='cubic-bezier(.22,.72,.25,1)';
-  function settle(group,state,open){
-    state.height?.cancel();state.fade?.cancel();
-    state.height=state.fade=null;state.target=open;
-    group.open=open;state.panel.inert=false;
-    group.removeAttribute('data-catalog-motion');
-    group.removeAttribute('data-catalog-closing');
-  }
-  function move(group,state,open){
-    if(motion.matches){settle(group,state,open);return}
-    if(state.target===open&&state.height)return;
-    if(!state.height&&group.open===open){state.target=open;return}
-    const start=group.getBoundingClientRect().height;
-    const opacity=group.open?Number(getComputedStyle(state.panel).opacity):0;
-    state.height?.cancel();state.fade?.cancel();
-    group.open=true;state.target=open;state.panel.inert=!open;
-    group.setAttribute('data-catalog-motion','');
-    group.toggleAttribute('data-catalog-closing',!open);
-    const full=group.getBoundingClientRect().height;
-    const end=open?full:full-state.panel.getBoundingClientRect().height;
-    if(Math.abs(start-end)<1){settle(group,state,open);return}
-    const duration=open?520:250;
-    const height=group.animate([{height:start+'px'},{height:end+'px'}],{duration,easing,fill:'both'});
-    const fade=state.panel.animate([{opacity},{opacity:open?1:0}],{duration:open?360:180,delay:open?140:0,easing:'ease-out',fill:'both'});
-    state.height=height;state.fade=fade;
-    height.onfinish=()=>{if(state.height===height)settle(group,state,open)};
-  }
-  groups.forEach(group=>{
-    const summary=group.querySelector(':scope > summary'),panel=group.querySelector(':scope > .catalog-cards');
-    if(!summary||!panel)return;
-    const state={panel,target:group.open,height:null,fade:null};
-    states.set(group,state);
-    summary.addEventListener('click',event=>{
-      if(event.defaultPrevented||motion.matches)return;
-      event.preventDefault();
-      move(group,state,!(state.height?state.target:group.open));
-    });
-    group.addEventListener('cadentti-catalog-open',event=>{
-      if(motion.matches)return;
-      event.preventDefault();move(group,state,true);
-    });
-  });
-  motion.addEventListener('change',()=>{if(motion.matches)states.forEach((state,group)=>{if(state.height)settle(group,state,state.target)})});
-  let width=innerWidth;
-  addEventListener('resize',()=>{
-    if(innerWidth===width)return;width=innerWidth;
-    states.forEach((state,group)=>{if(state.height)settle(group,state,state.target)});
-  },{passive:true});
-})();
-</script>
-<script defer src="assets/service-examples.js?v=2"></script>
-</body></html>
+            <!-- Primary Header CTA -->
+            <a href="#contato" class="text-[13px] font-medium px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors">
+                Orçamento
+            </a>
+        </div>
+    </header>
+
+    <main id="topo">
+        <!-- BLOCO 1: HERO -->
+        <section id="hero-section" class="relative min-h-[100svh] flex items-center overflow-hidden bg-black">
+            <!-- Autonomous + Interactive Halftone Dot-Matrix Diamond Blue Nebula Canvas -->
+            <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+            <!-- Subtle directional dark gradient scrim for crisp text readability on the left -->
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-black/95 via-black/75 md:via-black/55 to-transparent"></div>
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_22%_50%,rgba(0,0,0,0.68)_0%,transparent_65%)]"></div>
+            <div class="absolute inset-x-0 bottom-0 h-44 pointer-events-none bg-gradient-to-t from-black to-transparent"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-20">
+                <div class="max-w-2xl">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-semibold tracking-[-0.035em] leading-[1.05] text-white">
+                        Não siga tendências.<br>
+                        <span class="text-neutral-300">Crie possibilidades.</span>
+                    </h1>
+
+                    <p class="mt-7 text-base md:text-lg text-neutral-300 font-light leading-relaxed max-w-xl">
+                        Sites e landing pages rápidos, sob medida e prontos para converter — sem burocracia.
+                    </p>
+
+                    <div class="mt-10 flex flex-wrap items-center gap-6">
+                        <a href="#contato" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-black text-sm font-medium tracking-tight hover:bg-neutral-200 transition-all active:scale-[0.98]">
+                            Pedir orçamento
+                        </a>
+                        <a href="#processo" class="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors py-2">
+                            Ver como funciona <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 2: O QUE ENTREGAMOS (FOCO WEB) -->
+        <section id="solucoes" class="py-24 md:py-36 bg-black border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="max-w-xl reveal">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                        Soluções Web
+                    </p>
+                    <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight text-white">
+                        Foco no que coloca sua operação no ar rápido.
+                    </h2>
+                </div>
+
+                <!-- 3 Clean Horizontal Rows -->
+                <div class="mt-16 md:mt-20 border-t border-hairline">
+                    <!-- Row 01 -->
+                    <div class="py-10 md:py-12 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start reveal">
+                        <span class="md:col-span-1 text-xs font-mono text-neutral-600 pt-1">01</span>
+                        <h3 class="md:col-span-4 text-xl md:text-2xl font-medium tracking-[-0.02em] text-white">
+                            Landing Pages de Conversão
+                        </h3>
+                        <p class="md:col-span-7 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-2xl">
+                            Páginas únicas para lançar ofertas, rodar tráfego pago e captar leads direto no WhatsApp ou formulário, com leitura clara e carregamento imediato.
+                        </p>
+                    </div>
+
+                    <!-- Row 02 -->
+                    <div class="py-10 md:py-12 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start reveal delay-100">
+                        <span class="md:col-span-1 text-xs font-mono text-neutral-600 pt-1">02</span>
+                        <h3 class="md:col-span-4 text-xl md:text-2xl font-medium tracking-[-0.02em] text-white">
+                            Sites Institucionais
+                        </h3>
+                        <p class="md:col-span-7 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-2xl">
+                            Presença profissional para empresas que precisam transmitir autoridade, explicar seus serviços com precisão e ser encontradas no Google.
+                        </p>
+                    </div>
+
+                    <!-- Row 03 -->
+                    <div class="py-10 md:py-12 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start reveal delay-200">
+                        <span class="md:col-span-1 text-xs font-mono text-neutral-600 pt-1">03</span>
+                        <h3 class="md:col-span-4 text-xl md:text-2xl font-medium tracking-[-0.02em] text-white">
+                            Páginas de Produto &amp; Catálogos
+                        </h3>
+                        <p class="md:col-span-7 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-2xl">
+                            Vitrines digitais enxutas para apresentar portfólios, imóveis, linhas de produto ou serviços sem travar no celular.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Discreet expansion note -->
+                <p class="mt-12 text-xs md:text-sm text-neutral-500 font-light reveal">
+                    Também desenvolvemos sistemas sob medida e automações para clientes em evolução.
+                </p>
+            </div>
+        </section>
+
+        <!-- BLOCO 3: PADRÃO DE ENTREGA (ESPECIFICAÇÕES DE ENGENHARIA) -->
+        <section id="padrao" class="py-24 md:py-36 bg-obsidian border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="max-w-xl reveal">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                        Padrão de Entrega
+                    </p>
+                    <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight text-white">
+                        Engenharia limpa em cada pixel.
+                    </h2>
+                </div>
+
+                <!-- Minimalist 2x2 Grid -->
+                <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 md:gap-y-16">
+                    <!-- Spec 1 -->
+                    <div class="pt-6 border-t border-hairline reveal">
+                        <h3 class="text-lg md:text-xl font-medium tracking-[-0.015em] text-white">
+                            Performance real
+                        </h3>
+                        <p class="mt-3 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-md">
+                            Carregamento leve e código limpo, sem excesso de plugins pesados — otimizado para redes 4G/5G.
+                        </p>
+                    </div>
+
+                    <!-- Spec 2 -->
+                    <div class="pt-6 border-t border-hairline reveal delay-100">
+                        <h3 class="text-lg md:text-xl font-medium tracking-[-0.015em] text-white">
+                            Mobile-first
+                        </h3>
+                        <p class="mt-3 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-md">
+                            Projetado primeiro para a tela onde o seu cliente abre o link, com toque confortável e hierarquia impecável.
+                        </p>
+                    </div>
+
+                    <!-- Spec 3 -->
+                    <div class="pt-6 border-t border-hairline reveal delay-200">
+                        <h3 class="text-lg md:text-xl font-medium tracking-[-0.015em] text-white">
+                            Pronto para vender
+                        </h3>
+                        <p class="mt-3 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-md">
+                            Integração direta com WhatsApp, formulário funcional e estrutura de SEO básico já configurados.
+                        </p>
+                    </div>
+
+                    <!-- Spec 4 -->
+                    <div class="pt-6 border-t border-hairline reveal delay-300">
+                        <h3 class="text-lg md:text-xl font-medium tracking-[-0.015em] text-white">
+                            Entrega sem surpresa
+                        </h3>
+                        <p class="mt-3 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light max-w-md">
+                            Escopo e prazo fechados antes de começar. Você sabe exatamente o que entra e quando vai ao ar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 4: PROCESSO EM 4 PASSOS -->
+        <section id="processo" class="py-24 md:py-36 bg-black border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="max-w-xl reveal">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                        Processo
+                    </p>
+                    <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight text-white">
+                        Do briefing ao site no ar em quatro etapas.
+                    </h2>
+                </div>
+
+                <!-- Horizontal Timeline (Desktop) / Vertical (Mobile) -->
+                <div class="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 relative">
+                    <!-- Continuous subtle line for desktop -->
+                    <div class="hidden md:block absolute top-3 left-0 right-0 h-px bg-hairline"></div>
+
+                    <!-- Step 01 -->
+                    <div class="relative pl-6 md:pl-0 border-l md:border-l-0 border-hairline reveal">
+                        <div class="hidden md:block w-1.5 h-1.5 rounded-full bg-sky-300 mb-8 relative z-10 ring-8 ring-black"></div>
+                        <span class="text-xs font-mono tracking-wider text-neutral-500">01</span>
+                        <h3 class="mt-2 text-lg font-medium tracking-[-0.01em] text-white">
+                            Briefing (15 min)
+                        </h3>
+                        <p class="mt-2 text-sm text-neutral-400 font-light leading-relaxed">
+                            Entendemos sua oferta, público-alvo e o objetivo principal da página.
+                        </p>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="relative pl-6 md:pl-0 border-l md:border-l-0 border-hairline reveal delay-100">
+                        <div class="hidden md:block w-1.5 h-1.5 rounded-full bg-neutral-400 mb-8 relative z-10 ring-8 ring-black"></div>
+                        <span class="text-xs font-mono tracking-wider text-neutral-500">02</span>
+                        <h3 class="mt-2 text-lg font-medium tracking-[-0.01em] text-white">
+                            Direção visual
+                        </h3>
+                        <p class="mt-2 text-sm text-neutral-400 font-light leading-relaxed">
+                            Definimos estrutura, hierarquia de leitura e layout antes de iniciar o código.
+                        </p>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="relative pl-6 md:pl-0 border-l md:border-l-0 border-hairline reveal delay-200">
+                        <div class="hidden md:block w-1.5 h-1.5 rounded-full bg-neutral-400 mb-8 relative z-10 ring-8 ring-black"></div>
+                        <span class="text-xs font-mono tracking-wider text-neutral-500">03</span>
+                        <h3 class="mt-2 text-lg font-medium tracking-[-0.01em] text-white">
+                            Desenvolvimento
+                        </h3>
+                        <p class="mt-2 text-sm text-neutral-400 font-light leading-relaxed">
+                            Construção responsiva, rápida e revisada em desktop e celular.
+                        </p>
+                    </div>
+
+                    <!-- Step 04 -->
+                    <div class="relative pl-6 md:pl-0 border-l md:border-l-0 border-hairline reveal delay-300">
+                        <div class="hidden md:block w-1.5 h-1.5 rounded-full bg-neutral-400 mb-8 relative z-10 ring-8 ring-black"></div>
+                        <span class="text-xs font-mono tracking-wider text-neutral-500">04</span>
+                        <h3 class="mt-2 text-lg font-medium tracking-[-0.01em] text-white">
+                            Publicação
+                        </h3>
+                        <p class="mt-2 text-sm text-neutral-400 font-light leading-relaxed">
+                            Site no ar, domínio configurado e pronto para receber tráfego.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 5: QUEM FAZ + CONTATO -->
+        <section id="contato" class="py-24 md:py-36 bg-obsidian border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
+
+                    <!-- Left Column: Founders & Closing headline -->
+                    <div class="lg:col-span-5 reveal">
+                        <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                            Contato
+                        </p>
+                        <h2 class="mt-4 text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+                            Vamos tirar seu site do papel?
+                        </h2>
+                        <p class="mt-6 text-sm md:text-[15px] text-neutral-400 leading-relaxed font-light">
+                            Na Cadentti Labs você fala direto com os cofundadores <strong class="font-medium text-white">Thales</strong> e <strong class="font-medium text-white">Carlos Menin</strong> — quem projeta, estrutura e desenvolve o seu projeto, sem intermediários.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Lean Briefing Form -->
+                    <div class="lg:col-span-7 lg:pl-8 reveal delay-100">
+                        <form id="briefing-form" class="space-y-8" onsubmit="return false;">
+                            <!-- Name -->
+                            <div>
+                                <label for="client-name" class="block text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-2">
+                                    Seu nome
+                                </label>
+                                <input
+                                    type="text"
+                                    id="client-name"
+                                    required
+                                    placeholder="Ex.: Mariana Souza"
+                                    class="system-input w-full py-3 text-base"
+                                >
+                            </div>
+
+                            <!-- Project Type -->
+                            <div>
+                                <label for="project-type" class="block text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-2">
+                                    Tipo de projeto
+                                </label>
+                                <select id="project-type" class="system-input w-full py-3 text-base bg-obsidian cursor-pointer">
+                                    <option value="Landing Page" class="bg-black text-white">Landing Page</option>
+                                    <option value="Site Institucional" class="bg-black text-white">Site Institucional</option>
+                                    <option value="Catálogo Digital" class="bg-black text-white">Catálogo Digital</option>
+                                    <option value="Outro" class="bg-black text-white">Outro</option>
+                                </select>
+                            </div>
+
+                            <!-- Goal in 1 sentence -->
+                            <div>
+                                <label for="project-goal" class="block text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-2">
+                                    Objetivo em 1 frase
+                                </label>
+                                <input
+                                    type="text"
+                                    id="project-goal"
+                                    required
+                                    placeholder="Ex.: Preciso de uma landing page para captar clientes pelo Instagram"
+                                    class="system-input w-full py-3 text-base"
+                                >
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="pt-4 flex flex-wrap items-center gap-4">
+                                <button
+                                    type="submit"
+                                    id="btn-generate-wa"
+                                    class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black text-sm font-medium tracking-tight hover:bg-neutral-200 transition-all active:scale-[0.98]"
+                                >
+                                    Continuar no WhatsApp
+                                </button>
+                                <span id="form-feedback" class="text-xs text-neutral-500 hidden"></span>
+                            </div>
+                        </form>
+
+                        <!-- Generated Message Preview Box (appears after submit) -->
+                        <div id="wa-preview" class="hidden mt-10 pt-8 border-t border-hairline">
+                            <p class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-3">
+                                Mensagem pronta para envio
+                            </p>
+                            <div id="wa-message-text" class="text-sm text-neutral-300 leading-relaxed whitespace-pre-line font-light bg-white/[0.03] border border-hairline rounded-xl p-5"></div>
+                            <div class="mt-5 flex flex-wrap items-center gap-4">
+                                <a
+                                    id="wa-direct-link"
+                                    href="#"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-white text-black text-xs font-medium hover:bg-neutral-200 transition-colors"
+                                >
+                                    Abrir WhatsApp ↗
+                                </a>
+                                <button
+                                    type="button"
+                                    id="btn-copy-message"
+                                    class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-hairline text-white text-xs font-medium hover:bg-white/10 transition-colors"
+                                >
+                                    Copiar mensagem
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="bg-black border-t border-hairline py-14 md:py-16">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div>
+                <p class="text-xs font-semibold tracking-[0.2em] uppercase text-white">
+                    Cadentti Labs
+                </p>
+                <p class="mt-2 text-xs text-neutral-500">
+                    Não siga tendências. Crie possibilidades.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-xs text-neutral-500">
+                <a href="mailto:contato.cadenttilabs@gmail.com" class="hover:text-white transition-colors">
+                    contato.cadenttilabs@gmail.com
+                </a>
+                <button type="button" id="btn-privacy" class="text-left hover:text-white transition-colors">
+                    Política de Privacidade
+                </button>
+                <span>© 2026 Cadentti Labs</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Privacy Modal (No alert/confirm) -->
+    <div id="privacy-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm px-6">
+        <div class="max-w-lg w-full bg-obsidian border border-hairline rounded-2xl p-8">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-base font-medium text-white">Política de Privacidade</h3>
+                <button type="button" id="btn-close-privacy" class="text-neutral-500 hover:text-white text-sm">Fechar</button>
+            </div>
+            <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                Os dados informados neste formulário (nome, tipo de projeto e objetivo) são utilizados exclusivamente para preparar sua mensagem de atendimento via WhatsApp. Não armazenamos nem compartilhamos suas informações com terceiros.
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------------------------------------------------------
+            // 1. Header scroll backdrop effect
+            // ---------------------------------------------------------
+            const header = document.getElementById('site-header');
+            const handleScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            // ---------------------------------------------------------
+            // 2. Autonomous + Interactive Halftone Dot-Matrix Nebula
+            //    Diamond Blue palette (#03152a -> #0ea5e9 -> #38bdf8 -> #e0f2fe)
+            // ---------------------------------------------------------
+            const heroSection = document.getElementById('hero-section');
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = 0;
+            let height = 0;
+            let cols = 0;
+            let rows = 0;
+            let spacing = 15;
+            let offsetX = 0;
+            let offsetY = 0;
+
+            // Pointer state with smooth inertia & graceful idle decay
+            const pointer = {
+                targetX: 0,
+                targetY: 0,
+                x: 0,
+                y: 0,
+                active: 0,
+                targetActive: 0
+            };
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const rect = heroSection.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+
+                canvas.width = Math.max(1, Math.floor(width * dpr));
+                canvas.height = Math.max(1, Math.floor(height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                // Responsive dot-matrix pitch
+                spacing = width < 640 ? 14 : 15;
+                cols = Math.ceil(width / spacing) + 1;
+                rows = Math.ceil(height / spacing) + 1;
+                offsetX = (width - (cols - 1) * spacing) * 0.5;
+                offsetY = (height - (rows - 1) * spacing) * 0.5;
+
+                // Default resting focal position on the right
+                if (pointer.x === 0 && pointer.y === 0) {
+                    pointer.x = width * 0.72;
+                    pointer.y = height * 0.48;
+                    pointer.targetX = pointer.x;
+                    pointer.targetY = pointer.y;
+                }
+            }
+
+            // Mouse & touch interaction listeners on the hero section
+            function updatePointer(clientX, clientY) {
+                const rect = heroSection.getBoundingClientRect();
+                pointer.targetX = clientX - rect.left;
+                pointer.targetY = clientY - rect.top;
+                pointer.targetActive = 1;
+            }
+
+            heroSection.addEventListener('mousemove', (e) => {
+                updatePointer(e.clientX, e.clientY);
+            }, { passive: true });
+
+            heroSection.addEventListener('mouseleave', () => {
+                pointer.targetActive = 0;
+            });
+
+            heroSection.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            heroSection.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            heroSection.addEventListener('touchend', () => {
+                pointer.targetActive = 0;
+            });
+
+            function lerp(a, b, t) {
+                return a + (b - a) * t;
+            }
+
+            let time = 0;
+            function renderNebula() {
+                // Continuous autonomous clock driving organic fluid drift
+                time += 0.013;
+
+                // Smooth inertia for pointer position & idle fade-out
+                pointer.x = lerp(pointer.x, pointer.targetX, 0.065);
+                pointer.y = lerp(pointer.y, pointer.targetY, 0.065);
+                pointer.active = lerp(pointer.active, pointer.targetActive, 0.035);
+
+                // Clear pure OLED black background
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, width, height);
+
+                const maxDim = Math.max(width, height);
+                const maxPointerDist = maxDim * 0.28;
+                const invMaxPointerDist = 1 / Math.max(1, maxPointerDist);
+                const maxRadius = spacing * 0.37;
+
+                // Autonomous wandering energy centers (figure-8 / Lissajous paths)
+                const autoX1 = width * (0.68 + 0.20 * Math.sin(time * 0.36));
+                const autoY1 = height * (0.48 + 0.28 * Math.cos(time * 0.27));
+
+                const autoX2 = width * (0.52 + 0.26 * Math.cos(time * 0.23 + 1.4));
+                const autoY2 = height * (0.58 + 0.24 * Math.sin(time * 0.31 + 0.8));
+
+                const autoRadius1 = maxDim * (0.34 + 0.05 * Math.sin(time * 0.55));
+                const autoRadius2 = maxDim * (0.28 + 0.04 * Math.cos(time * 0.48));
+
+                // Gentle travelling light wave sweeping diagonally across the matrix
+                const sweepPos = (time * 0.22) % 2.4 - 0.7;
+
+                for (let r = 0; r < rows; r++) {
+                    const y = offsetY + r * spacing;
+                    const ny = y / height;
+
+                    for (let c = 0; c < cols; c++) {
+                        const x = offsetX + c * spacing;
+                        const nx = x / width;
+
+                        // Layered autonomous organic sine/cosine fluid waves
+                        const w1 = Math.sin(nx * 3.0 + ny * 1.8 + time * 0.9);
+                        const w2 = Math.cos(nx * 2.1 - ny * 3.2 - time * 0.68);
+                        const w3 = Math.sin((nx * 1.5 + ny * 2.2) * 2.4 + w1 * 0.85 - time * 0.52);
+                        const waveField = (w1 * 0.42 + w2 * 0.33 + w3 * 0.25 + 1) * 0.5;
+
+                        // Diagonal ridge breathing bias toward the right side
+                        const ridge = Math.sin((nx * 1.3 + ny * 0.9) * Math.PI - time * 0.35);
+                        const spatialBias = Math.max(0.20, Math.min(1, nx * 0.85 + 0.26));
+                        let intensity = Math.pow(waveField, 1.75) * (0.48 + 0.52 * (ridge * 0.5 + 0.5)) * spatialBias;
+
+                        // Autonomous wandering light lobe 1
+                        const adx1 = x - autoX1;
+                        const ady1 = y - autoY1;
+                        const adist1 = Math.sqrt(adx1 * adx1 + ady1 * ady1);
+                        if (adist1 < autoRadius1) {
+                            const af1 = 1 - adist1 / autoRadius1;
+                            intensity += Math.pow(af1, 2.0) * 0.55;
+                        }
+
+                        // Autonomous wandering light lobe 2
+                        const adx2 = x - autoX2;
+                        const ady2 = y - autoY2;
+                        const adist2 = Math.sqrt(adx2 * adx2 + ady2 * ady2);
+                        if (adist2 < autoRadius2) {
+                            const af2 = 1 - adist2 / autoRadius2;
+                            intensity += Math.pow(af2, 2.2) * 0.38;
+                        }
+
+                        // Gentle travelling diagonal light wave band
+                        const diag = nx * 0.72 + ny * 0.28;
+                        const sweepDist = Math.abs(diag - sweepPos);
+                        if (sweepDist < 0.28) {
+                            const sweepFalloff = 1 - sweepDist / 0.28;
+                            intensity += Math.pow(sweepFalloff, 2.4) * 0.34;
+                        }
+
+                        // Smoothly blend interactive pointer/touch wave distortion on top
+                        if (pointer.active > 0.01) {
+                            const pdx = x - pointer.x;
+                            const pdy = y - pointer.y;
+                            const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+                            if (pdist < maxPointerDist) {
+                                const falloff = 1 - pdist * invMaxPointerDist;
+                                const ripple = 0.86 + 0.14 * Math.sin(pdist * 0.048 - time * 3.8);
+                                const pointerGlow = Math.pow(falloff, 2.0) * ripple * pointer.active;
+                                intensity += pointerGlow * 0.85;
+                            }
+                        }
+
+                        intensity = Math.min(1, intensity);
+
+                        // Skip nearly invisible dots for crisp OLED black & performance
+                        if (intensity < 0.06) continue;
+
+                        // Dot radius scales smoothly with energy crest
+                        const radius = Math.max(0.55, Math.min(maxRadius, 0.72 + intensity * (maxRadius - 0.55)));
+
+                        // Diamond blue color palette interpolation
+                        let cr = 3;
+                        let cg = 21;
+                        let cb = 42;
+                        if (intensity < 0.38) {
+                            const t = intensity / 0.38;
+                            cr = lerp(3, 14, t);
+                            cg = lerp(21, 165, t);
+                            cb = lerp(42, 233, t);
+                        } else if (intensity < 0.72) {
+                            const t = (intensity - 0.38) / 0.34;
+                            cr = lerp(14, 56, t);
+                            cg = lerp(165, 189, t);
+                            cb = lerp(233, 248, t);
+                        } else {
+                            const t = (intensity - 0.72) / 0.28;
+                            cr = lerp(56, 224, t);
+                            cg = lerp(189, 242, t);
+                            cb = lerp(248, 254, t);
+                        }
+
+                        const alpha = Math.min(1, Math.pow(intensity, 1.12) * 0.96);
+
+                        // Subtle iridescent chromatic edge shimmer on bright wave crests
+                        if (intensity > 0.56) {
+                            const shift = (intensity - 0.56) * 3.9;
+                            ctx.fillStyle = 'rgba(186, 230, 253, ' + (alpha * 0.26) + ')';
+                            ctx.beginPath();
+                            ctx.arc(x - shift, y - shift * 0.4, radius * 0.92, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.fillStyle = 'rgba(14, 165, 233, ' + (alpha * 0.24) + ')';
+                            ctx.beginPath();
+                            ctx.arc(x + shift, y + shift * 0.4, radius * 0.92, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        // Primary crisp circular dot
+                        ctx.fillStyle = 'rgba(' + Math.floor(cr) + ', ' + Math.floor(cg) + ', ' + Math.floor(cb) + ', ' + alpha + ')';
+                        ctx.beginPath();
+                        ctx.arc(x, y, radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                window.requestAnimationFrame(renderNebula);
+            }
+
+            // ---------------------------------------------------------
+            // 3. IntersectionObserver Scroll Reveals
+            // ---------------------------------------------------------
+            function initReveals() {
+                const elements = document.querySelectorAll('.reveal');
+                if (!('IntersectionObserver' in window)) {
+                    elements.forEach(el => el.classList.add('is-visible'));
+                    return;
+                }
+
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                elements.forEach(el => observer.observe(el));
+            }
+
+            // ---------------------------------------------------------
+            // 4. WhatsApp Briefing Form Logic
+            // ---------------------------------------------------------
+            const form = document.getElementById('briefing-form');
+            const nameInput = document.getElementById('client-name');
+            const typeSelect = document.getElementById('project-type');
+            const goalInput = document.getElementById('project-goal');
+            const previewBox = document.getElementById('wa-preview');
+            const messageEl = document.getElementById('wa-message-text');
+            const directLink = document.getElementById('wa-direct-link');
+            const copyBtn = document.getElementById('btn-copy-message');
+            const feedbackEl = document.getElementById('form-feedback');
+
+            let lastFormattedMessage = '';
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = nameInput.value.trim();
+                const projectType = typeSelect.value;
+                const goal = goalInput.value.trim();
+
+                if (!name || !goal) {
+                    feedbackEl.textContent = 'Preencha seu nome e objetivo para continuar.';
+                    feedbackEl.classList.remove('hidden');
+                    return;
+                }
+
+                feedbackEl.classList.add('hidden');
+
+                lastFormattedMessage = [
+                    `Olá, Cadentti Labs!`,
+                    ``,
+                    `Meu nome é ${name}.`,
+                    `Tipo de projeto: ${projectType}`,
+                    `Objetivo: ${goal}`,
+                    ``,
+                    `Gostaria de conversar sobre prazo e orçamento.`
+                ].join('\n');
+
+                messageEl.textContent = lastFormattedMessage;
+                const encoded = encodeURIComponent(lastFormattedMessage);
+                // Official Cadentti Labs WhatsApp number (same as the existing site and bio).
+                directLink.href = `https://wa.me/5517991665136?text=${encoded}`;
+
+                previewBox.classList.remove('hidden');
+                previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            copyBtn.addEventListener('click', function () {
+                if (!lastFormattedMessage) return;
+                const textarea = document.createElement('textarea');
+                textarea.value = lastFormattedMessage;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'absolute';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    const original = copyBtn.textContent;
+                    copyBtn.textContent = 'Copiado!';
+                    setTimeout(() => { copyBtn.textContent = original; }, 2000);
+                } catch (err) {
+                    copyBtn.textContent = 'Selecione e copie acima';
+                }
+                document.body.removeChild(textarea);
+            });
+
+            // ---------------------------------------------------------
+            // 5. Privacy Modal
+            // ---------------------------------------------------------
+            const privacyModal = document.getElementById('privacy-modal');
+            const openPrivacyBtn = document.getElementById('btn-privacy');
+            const closePrivacyBtn = document.getElementById('btn-close-privacy');
+
+            openPrivacyBtn.addEventListener('click', () => {
+                privacyModal.classList.remove('hidden');
+                privacyModal.classList.add('flex');
+            });
+            closePrivacyBtn.addEventListener('click', () => {
+                privacyModal.classList.add('hidden');
+                privacyModal.classList.remove('flex');
+            });
+            privacyModal.addEventListener('click', (e) => {
+                if (e.target === privacyModal) {
+                    privacyModal.classList.add('hidden');
+                    privacyModal.classList.remove('flex');
+                }
+            });
+
+            // ---------------------------------------------------------
+            // 6. Initialize on load & handle resize
+            // ---------------------------------------------------------
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    resizeCanvas();
+                }, 150);
+            });
+
+            window.onload = function () {
+                resizeCanvas();
+                renderNebula();
+                initReveals();
+            };
+        })();
+    </script>
+</body>
+</html>
